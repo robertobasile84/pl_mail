@@ -5315,6 +5315,7 @@ settings:
             pinning: 'épingler épinglé punaise haut rappel pin'
             profile: "nom avatar photo image"
             read_receipts: "mdn accusé réception confirmation cci bcc copie sauvegarde"
+            auto_advance: 'avance automatique suivante précédente archiver supprimer après'
             reading_pane: "aperçu partagé droite bas"
             sender_pictures: 'avatar image photo gravatar libravatar bimi logo icône expéditeur'
             sharing: "lien public réservation"
@@ -5416,6 +5417,14 @@ settings:
         off: Désactivé
         right: À droite
         subheading: 'Où s’ouvre une conversation : à la place de la liste, ou à côté.'
+    auto_advance:
+        heading: 'Avance automatique'
+        hint: 'Après Archiver, Supprimer, Déplacer, Mettre en attente ou Spam sur une conversation ouverte. Suivante est celle en dessous dans la liste, Précédente celle au-dessus. La liste revient quand il n’y en a pas.'
+        label: 'Ensuite, afficher'
+        list: 'La liste'
+        next: 'Suivante'
+        previous: 'Précédente'
+        subheading: 'Ce que le volet de lecture affiche une fois que la conversation lue a quitté la liste.'
     security:
         codes:
             copy: Copier les codes

@@ -5279,6 +5279,7 @@ settings:
             pinning: 'anheften angeheftet reißzwecke oben erinnerung pin'
             profile: "name avatar foto bild"
             read_receipts: "mdn empfangsbestätigung bestätigung bcc kopie sicherung blindkopie"
+            auto_advance: 'automatisch weiter nächste vorherige archivieren löschen danach'
             reading_pane: "vorschau geteilt rechts unten"
             sender_pictures: 'avatar bild foto gravatar libravatar bimi logo symbol absender'
             sharing: "link öffentlich buchung"
@@ -5382,6 +5383,14 @@ settings:
         off: Aus
         right: Rechts
         subheading: 'Wo eine Unterhaltung aufgeht: anstelle der Liste oder daneben.'
+    auto_advance:
+        heading: 'Automatisch weiter'
+        hint: 'Nach Archivieren, Löschen, Verschieben, Zurückstellen oder Spam bei einer geöffneten Konversation. „Nächste“ ist die darunter in der Liste, „Vorherige“ die darüber. Gibt es keine, kommt die Liste zurück.'
+        label: 'Danach zeigen'
+        list: 'Die Liste'
+        next: 'Nächste'
+        previous: 'Vorherige'
+        subheading: 'Was der Lesebereich zeigt, wenn die Konversation, die du liest, die Liste verlassen hat.'
     security:
         codes:
             copy: Codes kopieren

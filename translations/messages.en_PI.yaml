@@ -5063,6 +5063,7 @@ settings:
             pinning: 'pin pinned nail mast top nag'
             profile: "name avatar photo picture"
             read_receipts: "mdn receipt confirmation bcc copy backup always"
+            auto_advance: 'auto advance next previous archive delete after open'
             reading_pane: "preview split right bottom"
             sender_pictures: 'avatar picture photo gravatar libravatar bimi logo icon sender likeness flag'
             sharing: "link public booking"
@@ -5155,6 +5156,14 @@ settings:
         off: Stowed
         right: Starboard
         subheading: 'Where a parley opens: in place o'' the list, or beside it.'
+    auto_advance:
+        heading: 'Sail on'
+        hint: 'After Archive, Delete, Move to, Snooze or Spam on an open parley. Next be the one below it in the list, Previous the one above. The list comes back when there be none.'
+        label: 'Then show'
+        list: 'The list'
+        next: 'Next'
+        previous: 'Previous'
+        subheading: 'What the spyglass deck shows once the parley ye be readin'' has left the list.'
     security:
         codes:
             copy: Copy the tokens

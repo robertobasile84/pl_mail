@@ -305,6 +305,21 @@ the links that leave the app (a provider's consent screen, an .ics download).
                                                 {% endblock %}
                                             {% endembed %}
 
+                                            {# Beside the pane's position because it is the pane's
+                                               other half: where a conversation opens, and what
+                                               replaces it when it leaves (#709). #}
+                                            {% embed 'settings/_card.html.twig' with {
+                                                id:         'card-auto-advance',
+                                                heading:    'settings.auto_advance.heading'|trans,
+                                                subheading: 'settings.auto_advance.subheading'|trans,
+                                            } %}
+                                                {% block body %}
+                                                    {% include 'settings/_auto_advance.html.twig' with {
+                                                        choice: app.user.autoAdvance,
+                                                    } only %}
+                                                {% endblock %}
+                                            {% endembed %}
+
                                             {% embed 'settings/_card.html.twig' with {
                                                 id:         'card-images',
                                                 heading:    'settings.images.heading'|trans,

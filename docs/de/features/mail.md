@@ -1,4 +1,4 @@
-<!-- translated-from: features/mail.md sha1:319827037cf01758d32ce927272f83ded7360218 -->
+<!-- translated-from: features/mail.md sha1:423aa0be087cffe11f3f7886775dbbaafa706509 -->
 
 # Mail
 
@@ -1153,6 +1153,19 @@ in der es landet, nicht um. **Auf Standard zurücksetzen** auf der Seite Darstel
 demselben Grund in Ruhe.
 Eine Konfigurationssicherung enthält ihn dagegen, sodass eine Wiederherstellung das Postfach so
 zurückbringt, wie du es eingerichtet hattest.
+
+**Wenn eine Konversation die Liste verlässt.** Archivieren, Löschen, Verschieben nach,
+Zurückstellen und Spam nehmen eine geöffnete Konversation aus der Liste, aus der du sie geöffnet
+hast. Was der Bereich danach zeigt, entscheidest du unter **Einstellungen → Lesen & Schreiben →
+Lesen → Automatisch weiter**: **Die Liste**, so wie plMail es immer gemacht hat und voreingestellt,
+**Nächste**, die Konversation darunter in der Liste, oder **Vorherige**, die darüber. Darunter ist
+die Richtung, in die `j` geht, und in einer Liste mit der neuesten Mail oben ist es die ältere.
+Gibt es in dieser Richtung keine Konversation mehr, oder steht die, die du gelesen hast, nicht in
+der Liste daneben (du hast sie über ihre Adresse geöffnet oder seitdem einen anderen Ordner
+gewählt), kommt die Liste zurück. Als ungelesen markieren führt immer zur Liste: die Konversation
+bleibt darin, und sie dort zu sehen ist meist der Sinn. Die Tasten, die diese Schaltflächen drücken
+(`e`, `#`, `!`, `b`, `v`), folgen derselben Wahl. Die Schaltflächen an einer Zeile und die Leiste
+über einer Auswahl öffnen nichts.
 
 **Tasten und angehakte Zeilen.** Neben der Liste können eine Auswahl und eine geöffnete
 Unterhaltung gleichzeitig zu sehen sein. Eine Taste gilt trotzdem zuerst der Auswahl: `e` mit zwei

@@ -11,6 +11,7 @@ use App\Domain\Enum\Calendar\CalendarView;
 use App\Domain\Enum\Contacts\ContactsPaneMode;
 use App\Domain\Enum\Contacts\ContactsSwitchSkip;
 use App\Domain\Enum\Crypto\KeyringRoot;
+use App\Domain\Enum\Mail\AutoAdvance;
 use App\Domain\Enum\Mail\ComposeAction;
 use App\Domain\Enum\Mail\ReadingPaneMode;
 use App\Domain\Enum\Mail\SearchSortOrder;
@@ -969,6 +970,14 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
     public const string SETTING_READING_PANE_WIDTH = 'reading.pane_width_pct';
 
     /**
+     * What the reading pane shows once the open conversation has left the list
+     * — see AutoAdvance. The bag, like the pane's own keys beside it: a choice
+     * about how this person reads, with no column and no migration. Stored only
+     * when it is not the default, so the key is absent for nearly everybody.
+     */
+    public const string SETTING_AUTO_ADVANCE = 'reading.auto_advance';
+
+    /**
      * What a dragged row does, one key per direction — see SwipeAction and
      * SwipeDirection. The bag, like the reading pane's keys beside them, for a
      * choice about THIS screen that needs no column and no migration. Each
@@ -1210,6 +1219,14 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
         get => ReadingPaneMode::fromSetting($this->getSetting(self::SETTING_READING_PANE_MODE));
         set (ReadingPaneMode $mode) {
             $this->setSetting(self::SETTING_READING_PANE_MODE, $mode->value);
+        }
+    }
+
+    /** Virtual, out of the settings bag — see SETTING_AUTO_ADVANCE. */
+    public AutoAdvance $autoAdvance {
+        get => AutoAdvance::fromSetting($this->getSetting(self::SETTING_AUTO_ADVANCE));
+        set (AutoAdvance $choice) {
+            $this->setSetting(self::SETTING_AUTO_ADVANCE, AutoAdvance::List === $choice ? null : $choice->value);
         }
     }
 

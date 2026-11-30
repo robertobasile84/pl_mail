@@ -175,6 +175,7 @@ final class SettingsNavigation
         'reading_writing' => ['fa-solid fa-pen', [
             'reading' => [
                 ['card-reading-pane', 'settings.reading_pane.heading', 'settings.search.keywords.reading_pane'],
+                ['card-auto-advance', 'settings.auto_advance.heading', 'settings.search.keywords.auto_advance'],
                 ['card-images', 'settings.images.heading', 'settings.search.keywords.images'],
                 ['card-sender-pictures', 'settings.sender_pictures.heading', 'settings.search.keywords.sender_pictures'],
             ],

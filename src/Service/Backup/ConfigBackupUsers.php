@@ -209,6 +209,10 @@ final readonly class ConfigBackupUsers
         // Neither holds an id, and a percentage means the same on any install.
         User::SETTING_READING_PANE_MODE,
         User::SETTING_READING_PANE_WIDTH,
+        // What the pane shows after a conversation leaves it (#709): a habit
+        // of reading, and a restore that sent somebody back to the list after
+        // every archive would undo it without a word.
+        User::SETTING_AUTO_ADVANCE,
         // How wide the sidebar is, and whether a clipped row may lean out over
         // the mail (#699). In the backup for the reasons the two above are: a
         // choice about one's own screen, no id, and a number of pixels and a

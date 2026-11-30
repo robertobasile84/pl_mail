@@ -5253,6 +5253,7 @@ settings:
             pinning: 'pin pinned thumbtack sticky top reminder'
             profile: "name avatar photo picture"
             read_receipts: "mdn receipt confirmation bcc copy backup always"
+            auto_advance: 'auto advance next previous archive delete after open conversation'
             reading_pane: "preview split right bottom"
             sender_pictures: 'avatar picture photo gravatar libravatar bimi logo icon sender'
             sharing: "link public booking"
@@ -5352,6 +5353,14 @@ settings:
         off: Off
         right: Right
         subheading: 'Where a conversation opens: in place of the list, or beside it.'
+    auto_advance:
+        heading: 'Auto-advance'
+        hint: 'After Archive, Delete, Move to, Snooze or Spam on an open conversation. Next is the one below it in the list, Previous the one above. The list comes back when there is none.'
+        label: 'Then show'
+        list: 'The list'
+        next: 'Next'
+        previous: 'Previous'
+        subheading: 'What the reading pane shows once the conversation you are reading has left the list.'
     security:
         codes:
             copy: Copy codes
