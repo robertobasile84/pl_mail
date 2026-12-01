@@ -5253,7 +5253,7 @@ settings:
             pinning: 'pin pinned thumbtack sticky top reminder'
             profile: "name avatar photo picture"
             read_receipts: "mdn receipt confirmation bcc copy backup always"
-            auto_advance: 'auto advance next previous archive delete after open conversation'
+            auto_advance: 'auto advance next previous archive delete after open conversation key shortcut'
             reading_pane: "preview split right bottom"
             sender_pictures: 'avatar picture photo gravatar libravatar bimi logo icon sender'
             sharing: "link public booking"
@@ -5356,6 +5356,9 @@ settings:
     auto_advance:
         heading: 'Auto-advance'
         hint: 'After Archive, Delete, Move to, Snooze or Spam on an open conversation. Next is the one below it in the list, Previous the one above. The list comes back when there is none.'
+        key_hint: 'Archives and opens the next conversation. Archive''s own e by default, so e moves on too. Pick another letter or digit to keep e for a plain archive; then only that key moves on, and every button shows the list.'
+        key_label: 'Key for archive and move on'
+        key_refused: 'That key cannot be used: choose one letter or digit that is not already a shortcut.'
         label: 'Then show'
         list: 'The list'
         next: 'Next'
@@ -5635,6 +5638,8 @@ shortcuts:
         list: "In a list"
     keys:
         archive: "Archive"
+        archive_next: 'Archive and open the next conversation'
+        archive_previous: 'Archive and open the previous conversation'
         back: "Back to the list"
         compose: "Write a new message"
         conversation_view: 'Switch between conversations and single emails'

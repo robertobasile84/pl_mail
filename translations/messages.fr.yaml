@@ -5315,7 +5315,7 @@ settings:
             pinning: 'épingler épinglé punaise haut rappel pin'
             profile: "nom avatar photo image"
             read_receipts: "mdn accusé réception confirmation cci bcc copie sauvegarde"
-            auto_advance: 'avance automatique suivante précédente archiver supprimer après'
+            auto_advance: 'avance automatique suivante précédente archiver supprimer après touche raccourci'
             reading_pane: "aperçu partagé droite bas"
             sender_pictures: 'avatar image photo gravatar libravatar bimi logo icône expéditeur'
             sharing: "lien public réservation"
@@ -5420,6 +5420,9 @@ settings:
     auto_advance:
         heading: 'Avance automatique'
         hint: 'Après Archiver, Supprimer, Déplacer, Mettre en attente ou Spam sur une conversation ouverte. Suivante est celle en dessous dans la liste, Précédente celle au-dessus. La liste revient quand il n’y en a pas.'
+        key_hint: 'Archive et ouvre la conversation suivante. Par défaut le e d’Archiver, donc e continue aussi. Choisissez une autre lettre ou un chiffre pour que e archive seulement ; alors seule cette touche continue, et chaque bouton affiche la liste.'
+        key_label: 'Touche pour archiver et continuer'
+        key_refused: 'Cette touche n’est pas utilisable : choisissez une lettre ou un chiffre qui n’est pas déjà un raccourci.'
         label: 'Ensuite, afficher'
         list: 'La liste'
         next: 'Suivante'
@@ -5672,6 +5675,8 @@ shortcuts:
         list: "Dans une liste"
     keys:
         archive: "Archiver"
+        archive_next: 'Archiver et ouvrir la conversation suivante'
+        archive_previous: 'Archiver et ouvrir la conversation précédente'
         back: "Revenir à la liste"
         compose: "Écrire un nouveau message"
         conversation_view: 'Basculer entre conversations et e-mails individuels'

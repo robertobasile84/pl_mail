@@ -5063,7 +5063,7 @@ settings:
             pinning: 'pin pinned nail mast top nag'
             profile: "name avatar photo picture"
             read_receipts: "mdn receipt confirmation bcc copy backup always"
-            auto_advance: 'auto advance next previous archive delete after open'
+            auto_advance: 'auto advance next previous archive delete after open key shortcut'
             reading_pane: "preview split right bottom"
             sender_pictures: 'avatar picture photo gravatar libravatar bimi logo icon sender likeness flag'
             sharing: "link public booking"
@@ -5159,6 +5159,9 @@ settings:
     auto_advance:
         heading: 'Sail on'
         hint: 'After Archive, Delete, Move to, Snooze or Spam on an open parley. Next be the one below it in the list, Previous the one above. The list comes back when there be none.'
+        key_hint: 'Stows the parley and opens the next. Archive''s own e by default, so e sails on too. Pick another letter or digit to keep e fer a plain stow; then only that key sails on, and every button shows the list.'
+        key_label: 'Key fer stow and sail on'
+        key_refused: 'That key won''t serve: choose one letter or digit that ain''t already a shortcut.'
         label: 'Then show'
         list: 'The list'
         next: 'Next'
@@ -5434,6 +5437,8 @@ shortcuts:
         list: "In a list"
     keys:
         archive: "Stow in the hold"
+        archive_next: 'Stow it and open the next yarn'
+        archive_previous: 'Stow it and open the previous yarn'
         back: "Back to the list"
         compose: "Scribble a new message"
         conversation_view: 'Switch ''twixt whole yarns an'' single letters'

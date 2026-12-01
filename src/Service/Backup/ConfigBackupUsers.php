@@ -213,6 +213,7 @@ final readonly class ConfigBackupUsers
         // of reading, and a restore that sent somebody back to the list after
         // every archive would undo it without a word.
         User::SETTING_AUTO_ADVANCE,
+        User::SETTING_AUTO_ADVANCE_KEY,
         // How wide the sidebar is, and whether a clipped row may lean out over
         // the mail (#699). In the backup for the reasons the two above are: a
         // choice about one's own screen, no id, and a number of pixels and a

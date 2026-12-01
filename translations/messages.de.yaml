@@ -5279,7 +5279,7 @@ settings:
             pinning: 'anheften angeheftet reißzwecke oben erinnerung pin'
             profile: "name avatar foto bild"
             read_receipts: "mdn empfangsbestätigung bestätigung bcc kopie sicherung blindkopie"
-            auto_advance: 'automatisch weiter nächste vorherige archivieren löschen danach'
+            auto_advance: 'automatisch weiter nächste vorherige archivieren löschen danach taste kürzel'
             reading_pane: "vorschau geteilt rechts unten"
             sender_pictures: 'avatar bild foto gravatar libravatar bimi logo symbol absender'
             sharing: "link öffentlich buchung"
@@ -5386,6 +5386,9 @@ settings:
     auto_advance:
         heading: 'Automatisch weiter'
         hint: 'Nach Archivieren, Löschen, Verschieben, Zurückstellen oder Spam bei einer geöffneten Konversation. „Nächste“ ist die darunter in der Liste, „Vorherige“ die darüber. Gibt es keine, kommt die Liste zurück.'
+        key_hint: 'Archiviert und öffnet die nächste Konversation. Standardmäßig das e von Archivieren, also geht auch e weiter. Wähle einen anderen Buchstaben oder eine Ziffer, damit e nur archiviert; dann geht nur diese Taste weiter, und jede Schaltfläche zeigt die Liste.'
+        key_label: 'Taste für Archivieren und weiter'
+        key_refused: 'Diese Taste geht nicht: Wähle einen Buchstaben oder eine Ziffer, die noch kein Tastenkürzel ist.'
         label: 'Danach zeigen'
         list: 'Die Liste'
         next: 'Nächste'
@@ -5667,6 +5670,8 @@ shortcuts:
         list: "In einer Liste"
     keys:
         archive: "Archivieren"
+        archive_next: 'Archivieren und die nächste Unterhaltung öffnen'
+        archive_previous: 'Archivieren und die vorherige Unterhaltung öffnen'
         back: "Zurück zur Liste"
         compose: "Neue Nachricht schreiben"
         conversation_view: 'Zwischen Konversationen und einzelnen E-Mails wechseln'

@@ -7,4 +7,8 @@ conversation in that direction, the list comes back as before. Marking a convers
 goes back to the list. [#709](https://github.com/karatektus/pl_mail/issues/709), asked for by
 @wbilger.
 
+With Next or Previous chosen, the card also takes the key that archives and moves on: `e`, Archive's
+own, by default. Another letter or digit, such as `n`, keeps `e` and the buttons for a plain archive
+that shows the list, and only that key moves on. A key that is already a shortcut is refused.
+
 **Migration:** no schema change.
