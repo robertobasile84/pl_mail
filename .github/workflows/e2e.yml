@@ -68,7 +68,7 @@ name: E2E
 on:
     push:
         tags: ['v*']
-        branches: ['milestone/**']
+        branches: ['milestone/**', roby]
     pull_request:
         branches: [main]
     workflow_dispatch:
