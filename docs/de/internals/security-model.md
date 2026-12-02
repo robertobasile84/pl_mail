@@ -1,4 +1,4 @@
-<!-- translated-from: internals/security-model.md sha1:9ec745df51a24dd932024ad6c5c29681b41fb6c8 -->
+<!-- translated-from: internals/security-model.md sha1:a647f313d0fb49d619c86940b1d86f8a2af9ccf8 -->
 # Sicherheitsmodell
 
 Verschlüsselung ruhender Daten und die Prüfung, die den Start ohne brauchbaren Schlüssel
@@ -1214,9 +1214,10 @@ Reihenfolge der Anwendung:
 5. **Die Antwort muss ein Bild sein und bei 8 MB enden.**
 
 Referer und Cookie werden nie gesendet, weil die Anfrage von Grund auf hier gebaut wird. Jeder
-Fehlschlag antwortet mit demselben transparenten GIF: „abgelehnt“ von „Zeitüberschreitung“
+Fehlschlag antwortet mit demselben leeren Bild: „abgelehnt“ von „Zeitüberschreitung“
 unterscheidbar zu machen wäre gegenüber einer internen Adresse genau das Portscan-Ergebnis, das
-Regel 2 verweigert.
+Regel 2 verweigert. Das Bild hat keine Größe, sodass ein nicht abrufbares Bild keine Lücke in der
+Mail hinterlässt.
 
 Die signierte URL ist **nicht** der SSRF-Schutz, und der Docblock sagt das: Wer ein Konto hat,
 kann sich selbst einen Link mailen und bekommt eine gültige Signatur dafür. Die Signatur
