@@ -35,7 +35,8 @@ Base: `v0.4.5`.
 | Unlink a Gmail label deleted in Gmail | bug | [#867](https://github.com/karatektus/pl_mail/issues/867) / [#868](https://github.com/karatektus/pl_mail/pull/868) | merged into `milestone/v0.5.0` (no `RemoteLabelLinker` before 0.5.0, so this copy leaves it out) |
 | Leave no gap where an image could not be loaded | bug | [#888](https://github.com/karatektus/pl_mail/issues/888) / [#890](https://github.com/karatektus/pl_mail/pull/890) | PR open, against `milestone/v0.5.0` |
 | Make the message frame as tall as its content, also when that shrinks | bug | [#889](https://github.com/karatektus/pl_mail/issues/889) / [#890](https://github.com/karatektus/pl_mail/pull/890) | PR open, against `milestone/v0.5.0` |
-| Keep a mail's narrow-screen rules off the desktop layout | bug | [#928](https://github.com/karatektus/pl_mail/issues/928) / [#929](https://github.com/karatektus/pl_mail/pull/929) | PR open, against `milestone/v0.5.0` (this copy has no `ja` strings: 0.4.5 has no Japanese catalogue) |
+| Keep a mail's narrow-screen rules off the desktop layout | bug | [#928](https://github.com/karatektus/pl_mail/issues/928) / [#929](https://github.com/karatektus/pl_mail/pull/929) | merged into `milestone/v0.5.0` (this copy has no `ja` strings: 0.4.5 has no Japanese catalogue) |
+| Say which view the lists show when the list's switch flips it | feature | not offered yet | fork-only for now; branch `feat/view-switch-toast` off `milestone/v0.5.0` keeps the upstream copy (this copy has no `ja` strings) |
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
 
 ## CI
