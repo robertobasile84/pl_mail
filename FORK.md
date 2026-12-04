@@ -22,11 +22,11 @@ Base: `v0.5.0`. The 0.4.5 history is on branch `backup/roby-0.4.5`.
 
 | Commit subject | Kind | Upstream | Status |
 |---|---|---|---|
-| Open the next conversation after the open one leaves the list | feature | [#709](https://github.com/karatektus/pl_mail/issues/709), [#856](https://github.com/karatektus/pl_mail/issues/856) | accepted, milestone v0.5.1; PR [#880](https://github.com/karatektus/pl_mail/pull/880) closed when `milestone/v0.5.0` was deleted, to be reopened |
+| Open the next conversation after the open one leaves the list | feature | [#709](https://github.com/karatektus/pl_mail/issues/709), [#856](https://github.com/karatektus/pl_mail/issues/856) | accepted, milestone v0.5.1; PR [#966](https://github.com/karatektus/pl_mail/pull/966) open (replaces #880) |
 | Let a key of its own archive and move on, so e can stay a plain archive | feature | [#856](https://github.com/karatektus/pl_mail/issues/856) | as above |
-| Leave no gap where an image could not be loaded | bug | [#888](https://github.com/karatektus/pl_mail/issues/888) / [#890](https://github.com/karatektus/pl_mail/pull/890) | milestone v0.5.1; PR closed when `milestone/v0.5.0` was deleted, to be reopened |
-| Make the message frame as tall as its content, also when that shrinks | bug | [#889](https://github.com/karatektus/pl_mail/issues/889) / [#890](https://github.com/karatektus/pl_mail/pull/890) | as above |
-| Say which view the lists show when the list's switch flips it | feature | not offered yet | fork-only for now; branch `feat/view-switch-toast` keeps the upstream copy |
+| Leave no gap where an image could not be loaded | bug | [#888](https://github.com/karatektus/pl_mail/issues/888) | milestone v0.5.1; PR [#967](https://github.com/karatektus/pl_mail/pull/967) open (replaces #890) |
+| Make the message frame as tall as its content, also when that shrinks | bug | [#889](https://github.com/karatektus/pl_mail/issues/889) | as above |
+| Say which view the lists show when the list's switch flips it | bug | [#968](https://github.com/karatektus/pl_mail/issues/968) | milestone v0.5.1; PR [#969](https://github.com/karatektus/pl_mail/pull/969) open |
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
 
 ## CI
