@@ -1,4 +1,4 @@
-<!-- translated-from: features/mail.md sha1:1d4b5ab2ae9281cc5c8efed704c140a99c32e9ba -->
+<!-- translated-from: features/mail.md sha1:a38ddefd25e55915f1aa2e58383653fcbd241119 -->
 
 # Mail
 
@@ -560,7 +560,8 @@ Konversation, die ganz im Papierkorb liegt, wird überall vollständig gezeigt.
 Wenn du lieber jede E-Mail für sich siehst, schalte die Konversationsansicht aus: **Konversationsansicht**
 unten im Sortiermenü jeder Liste, `t` oder **Einstellungen → Posteingang → Nachrichtenliste →
 Konversationsansicht**. Der Wechsel wirkt sofort, in der Liste, die du gerade ansiehst, und du kannst
-jederzeit hin und her wechseln.
+jederzeit hin und her wechseln. Wechselst du in der Liste, sagt ein Hinweis, in welche Richtung, damit
+ein versehentliches `t` nicht unbemerkt bleibt.
 
 Ist sie aus, hat jede Liste eine Zeile pro E-Mail, mit dem Datum dieser E-Mail:
 
