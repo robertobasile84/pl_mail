@@ -28,6 +28,7 @@ Base: `v0.5.0`. The 0.4.5 history is on branch `backup/roby-0.4.5`.
 | Make the message frame as tall as its content, also when that shrinks | bug | [#889](https://github.com/karatektus/pl_mail/issues/889) | as above |
 | Say which view the lists show when the list's switch flips it | bug | [#968](https://github.com/karatektus/pl_mail/issues/968) | milestone v0.5.1; PR [#969](https://github.com/karatektus/pl_mail/pull/969) open |
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
+| fix(compose): a reply keeps the recipient's name from the message | bug | issue to be opened | branch `fix/reply-recipient-name` off milestone/v0.5.1; waiting for my check |
 
 ## CI
 
