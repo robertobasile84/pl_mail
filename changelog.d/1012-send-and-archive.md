@@ -3,3 +3,4 @@
 gone, so Undo leaves it where it was. A forward opened from a conversation offers it too.
 Settings → Reading & writing → Compose → **Send button on replies** makes it the button itself, with
 plain Send in the menu instead.
+[#1012](https://github.com/karatektus/pl_mail/issues/1012).
