@@ -18,16 +18,17 @@ Rules:
 
 ## Ledger
 
-Base: `v0.5.0`. The 0.4.5 history is on branch `backup/roby-0.4.5`.
+Base: `v0.5.1`. The 0.5.0 history is on branch `backup/roby-0.5.0`, the 0.4.5 one on
+`backup/roby-0.4.5`. v0.5.1 took #967, #969 and #1003, so those commits dropped out.
 
 | Commit subject | Kind | Upstream | Status |
 |---|---|---|---|
-| Open the next conversation after the open one leaves the list | feature | [#709](https://github.com/karatektus/pl_mail/issues/709), [#856](https://github.com/karatektus/pl_mail/issues/856) | accepted, milestone v0.5.1; PR [#880](https://github.com/karatektus/pl_mail/pull/880) closed when `milestone/v0.5.0` was deleted, to be reopened |
-| Let a key of its own archive and move on, so e can stay a plain archive | feature | [#856](https://github.com/karatektus/pl_mail/issues/856) | as above |
-| Leave no gap where an image could not be loaded | bug | [#888](https://github.com/karatektus/pl_mail/issues/888) / [#890](https://github.com/karatektus/pl_mail/pull/890) | milestone v0.5.1; PR closed when `milestone/v0.5.0` was deleted, to be reopened |
-| Make the message frame as tall as its content, also when that shrinks | bug | [#889](https://github.com/karatektus/pl_mail/issues/889) / [#890](https://github.com/karatektus/pl_mail/pull/890) | as above |
-| Say which view the lists show when the list's switch flips it | feature | not offered yet | fork-only for now; branch `feat/view-switch-toast` keeps the upstream copy |
+| Open the next conversation after the open one leaves the list | feature | [#709](https://github.com/karatektus/pl_mail/issues/709), [#856](https://github.com/karatektus/pl_mail/issues/856) | PR [#966](https://github.com/karatektus/pl_mail/pull/966) merged into milestone/v0.6.0, rewritten on its settings catalogue, so it cannot be cherry-picked here; drop both commits at the v0.6.0 rebase. Same setting key `reading.auto_advance`, same values: the choice carries over |
+| Let a key of its own archive and move on, so e can stay a plain archive | feature | [#856](https://github.com/karatektus/pl_mail/issues/856) | as above; v0.6.0 has it as the keymap action `archive_next`, unbound by default, so bind it again after the upgrade (`reading.auto_advance_key` is then unused) |
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
+| Let a reply send and archive its conversation | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | accepted, milestone v0.5.2; PR [#1157](https://github.com/karatektus/pl_mail/pull/1157) open against milestone/v0.5.2; these three commits are the PR's own; no migration |
+| Let Ctrl+Shift+Enter send the other way | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | as above |
+| Call the chevron's plain send Send, not Send without archiving | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | as above |
 
 ## CI
 
