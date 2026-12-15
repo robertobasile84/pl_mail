@@ -29,7 +29,8 @@ Base: `v0.5.0`. The 0.4.5 history is on branch `backup/roby-0.4.5`.
 | Say which view the lists show when the list's switch flips it | bug | [#968](https://github.com/karatektus/pl_mail/issues/968) | milestone v0.5.1; PR [#969](https://github.com/karatektus/pl_mail/pull/969) open |
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
 | fix(compose): a reply keeps the recipient's name from the message | bug | [#1002](https://github.com/karatektus/pl_mail/issues/1002) | PR [#1003](https://github.com/karatektus/pl_mail/pull/1003) open; PR commit adds a browser spec and renames the fragment, runtime code identical |
-| Let a reply send and archive its conversation | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | proposed, waiting for `accepted`; branch `feat/send-and-archive` off milestone/v0.5.1, no PR yet; no migration |
+| Let a reply send and archive its conversation | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | accepted, milestone v0.5.2; branch `feat/send-and-archive` rebased on milestone/v0.5.1, no PR yet (no milestone/v0.5.2 branch); no migration |
+| Let Ctrl+Shift+Enter send the other way | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | asked for on #1012; second commit on `feat/send-and-archive` |
 
 ## CI
 
