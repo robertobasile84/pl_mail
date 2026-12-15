@@ -3794,6 +3794,17 @@ settings:
         refresh: '제공업체에서 새로 불러오기'
         subheading: '이 계정으로 메일을 주고받을 때 사용하는 주소입니다.'
         system: 시스템
+    auto_advance:
+        heading: '자동 이동'
+        hint: '열린 대화에서 보관, 삭제, 이동, 다시 알림, 스팸을 실행한 후에 적용됩니다. 다음은 목록에서 아래에 있는 대화, 이전은 위에 있는 대화입니다. 그런 대화가 없으면 목록으로 돌아갑니다.'
+        key_hint: '보관한 후 다음 대화를 엽니다. 기본값은 보관 단축키 e이므로 e로도 다음 대화로 이동합니다. e를 일반 보관에 남겨 두려면 다른 글자나 숫자를 선택하세요. 그러면 그 키만 다음 대화로 이동하고 모든 버튼은 목록을 표시합니다.'
+        key_label: '보관 후 이동 키'
+        key_refused: '사용할 수 없는 키입니다. 아직 단축키로 쓰이지 않는 글자나 숫자 하나를 선택하세요.'
+        label: '그다음 표시'
+        list: 목록
+        next: 다음
+        previous: 이전
+        subheading: '읽고 있던 대화가 목록에서 빠진 후 읽기 창에 표시할 내용입니다.'
     clock:
         heading: 시계
         subheading: '12시간제와 24시간제 중 하나를 선택하고 현재 시각을 표시할 위치를 정하세요. 저장된 시각은 그대로 유지됩니다.'
@@ -4878,6 +4889,7 @@ settings:
             ai: 'AI 인공지능 요약 작성 도움 모델 번역'
             aliases: '별칭 발신자 보내는 주소 Gmail 지메일 Gmailify 가져오기 중복 병합'
             app_passwords: 'IMAP SMTP 메일 앱 클라이언트 Thunderbird 썬더버드 토큰 API JMAP'
+            auto_advance: 'auto advance next previous archive delete after open conversation key shortcut 자동 이동 다음 이전 보관 삭제 대화 키 단축키'
             calendars: 'CalDAV ICS 구독 피드'
             clock: '12시간제 24시간제 오전 오후 시간 형식'
             compose_behaviour: 'mailto 이메일 링크 기본 메일 프로그램 전달 인용 발송 보내기 취소 발송취소 1분'
@@ -5257,6 +5269,8 @@ shortcuts:
         panes_hint: 'Mac에서는 Alt 대신 ⌥를 누르세요. 한 글자 단축키를 꺼도 사용할 수 있습니다.'
     keys:
         archive: 보관
+        archive_next: '보관하고 다음 대화 열기'
+        archive_previous: '보관하고 이전 대화 열기'
         back: '목록으로 돌아가기'
         compose: '새 메일 작성'
         conversation_view: '대화 보기와 개별 메일 보기 전환'
