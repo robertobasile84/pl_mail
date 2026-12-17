@@ -1899,6 +1899,32 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
     }
 
     /**
+     * The senders whose mail a dark reading pane always shows as sent: the
+     * "Always show … as sent" buttons above an adapted message, and their list
+     * under Settings → Reading & writing → Reading. Entries in the image
+     * allowlist's three forms (an address, `*@domain`, a pattern), so the two
+     * lists read alike; see ShownAsSent. Absent for nearly everybody.
+     */
+    public const string SETTING_READING_SHOWN_AS_SENT = 'reading.shown_as_sent';
+
+    /**
+     * Virtual, out of the settings bag — see SETTING_READING_SHOWN_AS_SENT.
+     *
+     * @var list<string>
+     */
+    public array $shownAsSent {
+        get {
+            $entries = $this->getSetting(self::SETTING_READING_SHOWN_AS_SENT, []);
+
+            return is_array($entries) ? array_values(array_filter($entries, 'is_string')) : [];
+        }
+        set(array $entries) {
+            $entries = array_values(array_unique(array_filter($entries, 'is_string')));
+            $this->setSetting(self::SETTING_READING_SHOWN_AS_SENT, [] === $entries ? null : $entries);
+        }
+    }
+
+    /**
      * When opening a message marks it read (#901): at once, after it has been
      * open for a number of seconds, or never — read and unread are then only
      * what the buttons and keys set.

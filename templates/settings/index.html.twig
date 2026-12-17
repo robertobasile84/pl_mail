@@ -308,6 +308,21 @@ the links that leave the app (a provider's consent screen, an .ics download).
                                                 {% endblock %}
                                             {% endembed %}
 
+                                            {# How a sender's mail looks on a dark reading
+                                               pane, remembered per sender like the images
+                                               allowlist above it (ShownAsSent). #}
+                                            {% embed 'settings/_card.html.twig' with {
+                                                id:         'card-as-sent',
+                                                heading:    'settings.as_sent.heading'|trans,
+                                                subheading: 'settings.as_sent.subheading'|trans,
+                                            } %}
+                                                {% block body %}
+                                                    {% include 'settings/_as_sent.html.twig' with {
+                                                        entries: shown_as_sent_entries(),
+                                                    } only %}
+                                                {% endblock %}
+                                            {% endembed %}
+
                                             {# Beside the images card because it is the same
                                                question — what the server may fetch from
                                                strangers for this reader — asked of the

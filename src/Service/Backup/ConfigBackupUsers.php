@@ -163,6 +163,9 @@ final readonly class ConfigBackupUsers
         // unread view of somebody who had chosen to go through it first;
         // whatever arrives, User::$markReadAfter clamps it on the way out.
         User::SETTING_MARK_READ,
+        // The senders whose mail a dark reading pane shows as sent: addresses
+        // and domains, no id, the same on any install.
+        User::SETTING_READING_SHOWN_AS_SENT,
         // Which way round a conversation is drawn (#976): a choice, no id.
         User::SETTING_CONVERSATION_NEWEST_FIRST,
         // How mail goes out once it can be encrypted. Choices about one's own

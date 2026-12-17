@@ -65,6 +65,7 @@ final readonly class MessageRenderer
         private RequestStack                 $requestStack,
         private MessageFrameScript           $frameScript,
         private PageBackground               $pageBackground,
+        private ShownAsSent                  $shownAsSent,
     ) {
     }
 
@@ -140,6 +141,7 @@ final readonly class MessageRenderer
             frameScript:   $this->frameScript->source(),
             text:          $message->bodyHtmlSafe ? null : $message->bodyText,
             trustableDomain: $inSpam ? null : self::trustableDomain($message->fromAddress),
+            shownAsSentBy:   $user instanceof User ? $this->shownAsSent->entryMatching($user, $message->fromAddress) : null,
         );
     }
 

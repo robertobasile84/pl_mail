@@ -51,6 +51,7 @@ final class MessageRender
          * it (#807); null when it may not. See MessageRenderer::trustableDomain().
          */
         public readonly ?string          $trustableDomain = null,
+        public readonly ?string          $shownAsSentBy = null,
     ) {
     }
 
@@ -80,6 +81,22 @@ final class MessageRender
     /** The domain the entry covers, without its `*@`. */
     public ?string $trustedDomain {
         get => true === $this->trustedByDomain ? substr((string) $this->trustedBy, strlen(TrustedImageSender::DOMAIN_PREFIX)) : null;
+    }
+
+    /** Whether a dark reading pane starts this message as sent (ShownAsSent). */
+    public bool $startsAsSent {
+        get => null !== $this->shownAsSentBy;
+    }
+
+    /** The entry's domain when a whole domain is shown as sent, else null. */
+    public ?string $shownAsSentDomain {
+        get => null !== $this->shownAsSentBy && str_starts_with($this->shownAsSentBy, TrustedImageSender::DOMAIN_PREFIX)
+            ? substr($this->shownAsSentBy, strlen(TrustedImageSender::DOMAIN_PREFIX))
+            : null;
+    }
+
+    public bool $shownAsSentByPattern {
+        get => null !== $this->shownAsSentBy && TrustedImageSender::isPatternEntry($this->shownAsSentBy);
     }
 
     public bool $hasWarning {
