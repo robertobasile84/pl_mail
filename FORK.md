@@ -31,6 +31,7 @@ Base: `v0.5.1`. The 0.5.0 history is on branch `backup/roby-0.5.0`, the 0.4.5 on
 | Call the chevron's plain send Send, not Send without archiving | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | as above |
 | Let a sender's mail stay as it was sent on a dark reading pane | feature | [#1181](https://github.com/karatektus/pl_mail/issues/1181) | accepted; PR [#1187](https://github.com/karatektus/pl_mail/pull/1187) open against milestone/v0.5.2. Carries the PR's own migration `Version20261217120000` (`trusted_image_sender` → `sender_exception` + `purpose`), the one exception to the no-migration rule: if upstream merges it changed, run its `down()` on live before the rebase, then take upstream's |
 | Keep Show images and Show as sent for the message they were pressed on | feature | [#1188](https://github.com/karatektus/pl_mail/issues/1188) | proposed (enhancement, needs-triage); PR [#1189](https://github.com/karatektus/pl_mail/pull/1189) open against milestone/v0.5.2, on top of #1187. Carries its own migration `Version20261217180000` (`message.images_shown`, `message.shown_as_sent`): same exception and exit as #1181, its `down()` on live before a rebase if upstream takes it changed or refuses it |
+| Show the desktop layout of mail built for the phone first | bug | issue to file | not proposed yet; branch `fix/desktop-media-query` off milestone/v0.6.0. Backfill `safe-html-wide-screen-media`; no migration |
 
 ## CI
 
