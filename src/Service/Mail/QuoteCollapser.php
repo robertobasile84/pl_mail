@@ -70,12 +70,6 @@ final readonly class QuoteCollapser
         . 'color:#6b7280;background:transparent;border:1px solid #d1d5db;'
         . 'border-radius:9999px;cursor:pointer;user-select:none;';
 
-    /**
-     * A subject that a forward starts with: Fw/Fwd, German WG, French TR.
-     * Only the first prefix counts: "Re: Fwd: x" is a reply and still folds.
-     */
-    private const string FORWARD_SUBJECT = '/^\s*(fwd?|wg|tr)\s*(\[\d+\])?\s*:/iu';
-
     public function __construct(
         private TranslatorInterface $translator,
     ) {
@@ -89,17 +83,9 @@ final readonly class QuoteCollapser
      *                in `<div data-plmail-quote hidden>` behind a
      *                `<button data-plmail-quote-toggle>`, or the input unchanged
      *                when nothing was confidently detected
-     *
-     * A forward is never folded. The mail it carries is what the sender sent,
-     * and a mobile client's "Get Outlook for iOS" line above it would
-     * otherwise count as new text and hide all of it.
      */
-    public function collapse(string $html, ?string $subject = null): string
+    public function collapse(string $html): string
     {
-        if (null !== $subject && 1 === preg_match(self::FORWARD_SUBJECT, $subject)) {
-            return $html;
-        }
-
         $document = $this->parse($html);
         $body     = $document?->body;
 

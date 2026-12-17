@@ -133,7 +133,7 @@ final readonly class MessageRenderer
         // leaves them untouched.
         $blocked = $this->blocker->rewrite($this->inlineImages->link($message->bodyHtmlSafe, $message), $allow);
         $content = new RemoteContent(
-            $this->onItsOwnPage(WideScreenLayout::apply($this->quoteCollapser->collapse($blocked->html, $message->subject)), $message),
+            $this->onItsOwnPage(WideScreenLayout::apply($this->quoteCollapser->collapse($blocked->html)), $message),
             $blocked->blocked,
             $blocked->allowed,
         );

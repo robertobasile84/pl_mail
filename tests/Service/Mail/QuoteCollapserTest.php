@@ -162,45 +162,6 @@ final class QuoteCollapserTest extends TestCase
         self::assertStringNotContainsString('data-plmail-quote-toggle', $out, 'no button is rendered');
     }
 
-    /**
-     * Outlook for iOS puts its "Get Outlook for iOS" line above a forward. That
-     * line is not the sender's message: the forwarded mail is.
-     */
-    #[DataProvider('forwardSubjects')]
-    public function testAForwardIsNeverFolded(string $subject): void
-    {
-        $html = '<div>Get <a href="https://aka.ms/o0ukef">Outlook for iOS</a></div><hr>'
-            . '<div><p><b>From:</b> Shop &lt;quotes@example.test&gt;<br>'
-            . '<b>Sent:</b> Thursday, 17 December 2026 09:27:31<br>'
-            . '<b>To:</b> jane@example.test<br>'
-            . '<b>Subject:</b> Your quote</p><p>The quote total is $100.</p></div>';
-
-        self::assertStringContainsString('data-plmail-quote-toggle', $this->collapser->collapse($html), 'the same body folds without a subject');
-        self::assertSame($html, $this->collapser->collapse($html, $subject));
-    }
-
-    /** @return iterable<string, array{0: string}> */
-    public static function forwardSubjects(): iterable
-    {
-        yield 'outlook' => ['Fw: Your quote'];
-        yield 'gmail' => ['Fwd: Your quote'];
-        yield 'german' => ['WG: Ihr Angebot'];
-        yield 'french' => ['TR: Votre devis'];
-        yield 'upper case, spaced' => ['FW : Your quote'];
-    }
-
-    public function testAReplyToAForwardStillFolds(): void
-    {
-        $out = $this->collapser->collapse(
-            '<div>Thanks.</div>'
-            . '<div>On 11 Aug 2026, at 09:14, Jane wrote:</div>'
-            . '<blockquote><div>Quoted.</div></blockquote>',
-            'Re: Fwd: Your quote',
-        );
-
-        self::assertStringContainsString('data-plmail-quote-toggle', $out);
-    }
-
     public function testTheToggleIsAnAccessibleButton(): void
     {
         $out = $this->collapser->collapse(
