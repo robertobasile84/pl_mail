@@ -1,4 +1,4 @@
-<!-- translated-from: features/mail.md sha1:98b00b362d870454d75d9df9729be7f3a4155954 -->
+<!-- translated-from: features/mail.md sha1:b39ad53ba49ee8e1aff6ba4461050ebd22f8bc7f -->
 
 # Mail
 
@@ -1282,8 +1282,9 @@ Bilder, die eine Mail von den Servern des Absenders lädt, bleiben blockiert, bi
 Ein Bild, das beim Öffnen geladen wird, verrät dem Absender, dass und wann du seine Mail gelesen
 hast. Die Mail sagt, wie viele sie zurückgehalten hat, und bietet zwei Wege an — **Bilder anzeigen**
 nur für diese Mail und **Bilder von … immer anzeigen**, das sich den Absender für dein Konto merkt.
-Unter der Mail eines vertrauten Absenders steht das dann, mit **Nicht mehr anzeigen**, um es
-zurückzunehmen. Mail, die du selbst gesendet hast, zeigt ihre Bilder ohne Nachfrage.
+Eine Mail, deren Bilder du angezeigt hast, zeigt sie beim nächsten Öffnen wieder, mit **Wieder
+blockieren** unter der Mail; unter der Mail eines vertrauten Absenders steht stattdessen das, mit
+**Nicht mehr anzeigen**, um es zurückzunehmen. Mail, die du selbst gesendet hast, zeigt ihre Bilder ohne Nachfrage.
 
 Manche Absender verwenden nie zweimal dieselbe Adresse: Stripes Belege kommen von
 `invoice+statements+acct_…@stripe.com`, jedes Mal einer anderen. Für solche bietet die Leiste auch

@@ -119,6 +119,7 @@ Variables:
                 type="button"
                 data-action="click->mail--remote-images#show"
                 data-testid="show-images"
+                {% if not render.inSpam and message.id|default(null) %}data-keep-url="{{ path('app_mail_images_keep', {'id': message.id}) }}"{% endif %}
                 class="text-xs font-medium text-link hover:underline"
             >{{ 'message.images.show_once'|trans }}</button>
 
@@ -235,7 +236,7 @@ Variables:
                  data-mail--encrypted-message-target="frameHost"
                  class="relative"
                  hidden>
-                {% include 'mail/_dark_reading_toggle.html.twig' %}
+                {% include 'mail/_dark_reading_toggle.html.twig' with {decryptedHere: true} %}
                 <iframe data-mail--message-frame-target="frame"
                         data-mail--encrypted-message-target="frame"
                         aria-label="{{ 'message.body_frame'|trans }}"
@@ -445,6 +446,17 @@ Variables:
                 <input type="hidden" name="_token" value="{{ csrf_token('images-distrust' ~ message.id) }}">
                 <button type="submit" class="font-medium text-link hover:underline">
                     {{ 'message.images.stop_trusting'|trans }}
+                </button>
+            </form>
+        </div>
+    {% elseif render.imagesShownHere and render.content.allowed > 0 %}
+        <div class="flex items-center gap-2 mt-3 text-xs text-ink-faint" data-testid="images-kept">
+            <i class="fa-solid fa-check text-[10px]" aria-hidden="true"></i>
+            <span class="flex-1 min-w-0 truncate">{{ 'message.images.kept'|trans }}</span>
+            <form method="post" action="{{ path('app_mail_images_unkeep', {'id': message.id}) }}" data-turbo="true">
+                <input type="hidden" name="_token" value="{{ csrf_token('images-unkeep' ~ message.id) }}">
+                <button type="submit" class="font-medium text-link hover:underline" data-testid="images-unkeep">
+                    {{ 'message.images.unkeep'|trans }}
                 </button>
             </form>
         </div>
