@@ -29,7 +29,7 @@ Base: `v0.5.1`. The 0.5.0 history is on branch `backup/roby-0.5.0`, the 0.4.5 on
 | Let a reply send and archive its conversation | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | accepted, milestone v0.5.2; PR [#1157](https://github.com/karatektus/pl_mail/pull/1157) open against milestone/v0.5.2; these three commits are the PR's own; no migration |
 | Let Ctrl+Shift+Enter send the other way | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | as above |
 | Call the chevron's plain send Send, not Send without archiving | feature | [#1012](https://github.com/karatektus/pl_mail/issues/1012) | as above |
-| Let a sender's mail stay as it was sent on a dark reading pane | feature | [#1181](https://github.com/karatektus/pl_mail/issues/1181) | proposed (enhancement, needs-triage), branch `feat/dark-as-sent-always`; no PR before `accepted`. List in the settings bag (`reading.shown_as_sent`), no migration |
+| Let a sender's mail stay as it was sent on a dark reading pane | feature | [#1181](https://github.com/karatektus/pl_mail/issues/1181) | accepted; branch `feat/1181-sender-exceptions` off milestone/v0.5.2, PR to open. Carries the PR's own migration `Version20261217120000` (`trusted_image_sender` → `sender_exception` + `purpose`), the one exception to the no-migration rule: if upstream merges it changed, run its `down()` on live before the rebase, then take upstream's |
 
 ## CI
 
