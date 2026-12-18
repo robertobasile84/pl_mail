@@ -34,6 +34,7 @@ Base: `v0.5.1`. The 0.5.0 history is on branch `backup/roby-0.5.0`, the 0.4.5 on
 | Show the desktop layout of mail built for the phone first | bug | [#1191](https://github.com/karatektus/pl_mail/issues/1191) | PR [#1192](https://github.com/karatektus/pl_mail/pull/1192) open against milestone/v0.6.0 (branch `fix/desktop-media-query`). Backfill `safe-html-wide-screen-media`; no migration. The next commit adds its Korean strings, which v0.6.0 has no catalogue for |
 | Put the quoted-text pill on a line of its own, and fill it | bug | [#1193](https://github.com/karatektus/pl_mail/issues/1193) | PR [#1194](https://github.com/karatektus/pl_mail/pull/1194) open against milestone/v0.6.0 (branch `fix/quote-pill-own-line`). No migration, no backfill (render time). The fragment is `changelog.d/quote-pill-own-line.md` here, `1193-` on the branch |
 | Make web addresses written out in a mail clickable | feature | [#620](https://github.com/karatektus/pl_mail/issues/620) | not offered yet (issue is needs-triage, by someone else). HTML and plain-text mail, http(s) and www only. No migration, no backfill (render time) |
+| Make lists with the browser's own command | bug | to file | branch `fix/compose-list-undo` off milestone/v0.6.0. Related: [#1055](https://github.com/karatektus/pl_mail/issues/1055) reports the same oddities. No migration, no backfill |
 
 ## CI
 
