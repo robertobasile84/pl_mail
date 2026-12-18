@@ -35,7 +35,7 @@ Base: `v0.5.1`. The 0.5.0 history is on branch `backup/roby-0.5.0`, the 0.4.5 on
 | Put the quoted-text pill on a line of its own, and fill it | bug | [#1193](https://github.com/karatektus/pl_mail/issues/1193) | PR [#1194](https://github.com/karatektus/pl_mail/pull/1194) open against milestone/v0.6.0 (branch `fix/quote-pill-own-line`). No migration, no backfill (render time). The fragment is `changelog.d/quote-pill-own-line.md` here, `1193-` on the branch |
 | Make web addresses written out in a mail clickable | feature | [#620](https://github.com/karatektus/pl_mail/issues/620) | not offered yet (issue is needs-triage, by someone else). HTML and plain-text mail, http(s) and www only. No migration, no backfill (render time) |
 | Make lists, fonts, sizes, colours and emoji with the browser's own commands, so undo works (two commits) | bug | [#1215](https://github.com/karatektus/pl_mail/issues/1215) | PR [#1217](https://github.com/karatektus/pl_mail/pull/1217) open against milestone/v0.6.0, branch `fix/compose-list-undo` off milestone/v0.6.0. Related: [#1055](https://github.com/karatektus/pl_mail/issues/1055) reports the same oddities. No migration, no backfill |
-| Keep Show as sent under the header while the mail scrolls | bug (UI) | to file | on `roby` first; goes upstream as a `fix` off milestone/v0.6.0 once tested. No migration, no backfill |
+| Keep Show as sent under the header while the mail scrolls | bug (UI) | [#1219](https://github.com/karatektus/pl_mail/issues/1219) | PR [#1220](https://github.com/karatektus/pl_mail/pull/1220) open against milestone/v0.6.0 (branch `fix/as-sent-row-pinned`, button only: the "Always show" options come with #1187). No migration, no backfill |
 
 ## CI
 
