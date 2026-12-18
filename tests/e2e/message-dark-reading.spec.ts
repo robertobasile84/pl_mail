@@ -125,6 +125,50 @@ test("Show as sent on one message is kept for that message, and Show dark undoes
     await expect(frame.locator("html")).toHaveAttribute("data-plmail-render", "restyled");
 });
 
+for (const width of [1280, 390]) {
+    test(`Show as sent and its options stay under the header of a scrolled mail, ${width}px wide`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 420 });
+
+        const { host, frame, toggle } = await open(page, TABLE);
+
+        await toggle.click();
+        await expect(host.getByTestId("dark-reading-always")).toBeVisible();
+
+        // Long enough to scroll whatever the seeded mail's height is.
+        await frame.locator("body").evaluate((body) => {
+            const filler = document.createElement("div");
+            filler.style.height = "3000px";
+            body.append(filler);
+        });
+        await expect.poll(async () => (await host.boundingBox())!.height).toBeGreaterThan(2500);
+
+        const head = page.locator("[data-message-view]", { has: host }).locator("[data-message-head]");
+
+        await host.evaluate((element) => {
+            let scroller = element.parentElement!;
+
+            while (!/auto|scroll/.test(getComputedStyle(scroller).overflowY) || scroller.scrollHeight <= scroller.clientHeight) {
+                scroller = scroller.parentElement!;
+            }
+
+            scroller.scrollTop = 1200;
+        });
+        await page.screenshot({ path: `var/shots/pinned-${width}.png` });
+
+        // Right under the header, and on top of the mail: the click lands.
+        await expect.poll(async () => {
+            const above = (await head.boundingBox())!;
+            const row = (await host.getByTestId("dark-reading-row").boundingBox())!;
+
+            return Math.abs(row.y - (above.y + above.height));
+        }).toBeLessThan(2);
+        await expect(host.getByTestId("dark-reading-always")).toBeInViewport();
+
+        await toggle.click();
+        await expect(frame.locator("html")).toHaveAttribute("data-plmail-render", "restyled");
+    });
+}
+
 test("Always show as sent keeps the sender on white from the start, and Stop brings it back", async ({ page }) => {
     // The commit table's sender only, so no other test's message starts as sent.
     let { host, frame, toggle } = await open(page, TABLE);

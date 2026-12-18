@@ -54,11 +54,29 @@ export default class extends Controller {
         // change goes through.
         this.themeObserver = new MutationObserver(() => this.postTheme());
         this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+
+        this.pinUnderHead();
     }
 
     disconnect() {
         window.removeEventListener("message", this.onMessage);
         this.themeObserver?.disconnect();
+        this.headObserver?.disconnect();
+    }
+
+    /**
+     * The height of the message's sticky header, for the "Show as sent" row to
+     * stick right below it. Measured: labels and a narrow pane change it.
+     */
+    pinUnderHead() {
+        const head = this.element.closest("[data-message-view]")?.querySelector("[data-message-head]");
+
+        if (!head || !this.hasOriginalRowTarget) return;
+
+        this.headObserver = new ResizeObserver(() => {
+            this.element.style.setProperty("--message-head-height", `${head.getBoundingClientRect().height}px`);
+        });
+        this.headObserver.observe(head);
     }
 
     handleMessage(event) {
