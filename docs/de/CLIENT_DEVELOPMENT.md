@@ -1,4 +1,4 @@
-<!-- translated-from: CLIENT_DEVELOPMENT.md sha1:0d2c18c318d78bfde96e1a7d689352586f0f1619 -->
+<!-- translated-from: CLIENT_DEVELOPMENT.md sha1:3939a4b51b8907f0d10ac1a6446dc685720a4c35 -->
 # Einen Client für plMail bauen
 
 Alles, was eine Entwicklerin (oder ein Agent) braucht, um einen *neuen* plMail-Client zu schreiben
@@ -643,7 +643,8 @@ HSL-Rotation; hin- und zurückgedrehte Farben kommen also entsättigt zurück, d
 (ein gelber Knopf wird beige), und das ist der Preis der Technik.
 
 **Das Web zahlt ihn nicht mehr.** Es zeichnet eine Mail mit eigener Palette stattdessen Farbe für
-Farbe neu, in OKLab: Weiß wird zum Sheet, ein heller Ton zu einem dunklen Ton derselben Farbe, graue
+Farbe neu, in OKLab: Die Seite wird zum Sheet, eine weiße Karte auf grauer Seite hebt
+sich mit dem gesendeten Kontrast davon ab, ein heller Ton zu einem dunklen Ton derselben Farbe, graue
 Schrift tauscht die Enden, und kräftige oder schon dunkle Farben bleiben, wobei Schrift aufgehellt
 wird, bis sie mit 4,5:1 lesbar ist. Nichts wird gefiltert, also müssen Bilder auch nicht
 zurückgedreht werden. Das Invertieren ist der Rückfall. Der Code ist `plan()` in
