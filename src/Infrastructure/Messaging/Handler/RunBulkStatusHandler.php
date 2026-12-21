@@ -507,6 +507,10 @@ final readonly class RunBulkStatusHandler
         }
 
         foreach ($byAccount as $messages) {
+            if ('archive' === $action) {
+                $this->status->readOnArchive($messages, $messages[0]->account->usr);
+            }
+
             match ($action) {
                 'archive' => $this->status->archive($messages),
                 'trash'   => $this->status->trash($messages),
@@ -583,6 +587,10 @@ final readonly class RunBulkStatusHandler
         }
 
         foreach ($byAccount as $emails) {
+            if ('archive' === $action) {
+                $this->status->readOnArchive($emails, $emails[0]->account->usr);
+            }
+
             match ($action) {
                 'snooze'  => null === $until ? $this->snooze->wakeEmails($emails) : $this->snooze->snoozeEmails($emails, $until),
                 'purge'   => $this->purger->purge($emails),

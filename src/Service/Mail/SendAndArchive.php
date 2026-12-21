@@ -89,6 +89,7 @@ final readonly class SendAndArchive
             return;
         }
 
+        $this->status->readOnArchive($messages, $sent->account->usr);
         $this->status->archive($messages);
     }
 

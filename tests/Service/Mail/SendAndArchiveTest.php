@@ -95,6 +95,20 @@ final class SendAndArchiveTest extends KernelTestCase
         self::assertSame(['archive'], $this->roles($thread), 'out of the Inbox, into Archive');
     }
 
+    public function testItMarksTheConversationReadWhenArchivingDoes(): void
+    {
+        [$thread, $draft] = $this->conversationWithReply($this->account);
+
+        $this->em->find(MessageThread::class, $thread)->account->usr->archiveMarksRead = true;
+        $this->em->flush();
+
+        $this->handler(new ScriptedDeliverySender([null]))(new SendMessageMessage($draft, null, $thread));
+
+        $this->em->clear();
+        self::assertSame(0, $this->em->find(MessageThread::class, $thread)->unreadCount);
+        self::assertNotNull($this->em->find(MessageThread::class, $thread)->messages->first()->seenAt);
+    }
+
     public function testAPlainSendLeavesTheConversationInTheInbox(): void
     {
         [$thread, $draft] = $this->conversationWithReply($this->account);
