@@ -38,6 +38,7 @@ Base: `v0.5.1`. The 0.5.0 history is on branch `backup/roby-0.5.0`, the 0.4.5 on
 | Keep Show as sent under the header while the mail scrolls | bug (UI) | [#1219](https://github.com/karatektus/pl_mail/issues/1219) | PR [#1220](https://github.com/karatektus/pl_mail/pull/1220) open against milestone/v0.6.0 (branch `fix/as-sent-row-pinned`, button only: the "Always show" options come with #1187). No migration, no backfill |
 | Redraw a designed mail in the theme's colours on a dark sheet | feature | [#1232](https://github.com/karatektus/pl_mail/issues/1232) | PR [#1233](https://github.com/karatektus/pl_mail/pull/1233) open against milestone/v0.6.0 (branch `feat/dark-colour-remap`; two commits here). Replaces the invert filter, which stays as the fallback. No setting, no migration, no backfill (render time) |
 | Let archiving mark mail as read | feature | [#1242](https://github.com/karatektus/pl_mail/issues/1242), PR [#1243](https://github.com/karatektus/pl_mail/pull/1243) | Off by default, setting key `reading.archive_marks_read`. The v0.6.0 version is on branch `feat/archive-marks-read` (adds the settings catalogue and `Preferences/get`, leaves out Send & archive until #1157 is in); at the v0.6.0 rebase take that one. No migration, no backfill |
+| Copy a login code by clicking its card | feature | not filed yet; [#356](https://github.com/karatektus/pl_mail/issues/356) plans a Copy button for the strip above the mail list | Branch `feat/copy-login-code` off milestone/v0.6.0. No setting, no migration, no backfill |
 
 ## CI
 
