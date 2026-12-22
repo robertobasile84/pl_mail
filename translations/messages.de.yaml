@@ -3029,6 +3029,7 @@ inbox:
 
 insights:
     card:
+        copy: Kopieren
         heading: In dieser Konversation gefunden
     kind:
         flight: Flug
