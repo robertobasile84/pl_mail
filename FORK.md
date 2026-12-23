@@ -33,18 +33,16 @@ Base: `v0.5.1`. The 0.5.0 history is on branch `backup/roby-0.5.0`, the 0.4.5 on
 | Keep Show images and Show as sent for the message they were pressed on | feature | [#1188](https://github.com/karatektus/pl_mail/issues/1188) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1189](https://github.com/karatektus/pl_mail/pull/1189)), changed: choices are per person, in the table `message_display_choice`. Drop at the rebase. Our `Version20261217180000` is gone upstream: see "Moving to v0.6.0" |
 | Show the desktop layout of mail built for the phone first | bug | [#1191](https://github.com/karatektus/pl_mail/issues/1191) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1192](https://github.com/karatektus/pl_mail/pull/1192)), rules checked again at render. Drop at the rebase, the Korean strings too |
 | Put the quoted-text pill on a line of its own, and fill it | bug | [#1193](https://github.com/karatektus/pl_mail/issues/1193) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1194](https://github.com/karatektus/pl_mail/pull/1194)). Drop at the rebase |
-| Make web addresses written out in a mail clickable | feature | [#620](https://github.com/karatektus/pl_mail/issues/620) | PR [#1261](https://github.com/karatektus/pl_mail/pull/1261) open against milestone/v0.6.0 (branch `feat/620-bare-address-links`); if still open at the rebase, take the branch's version. No migration, no backfill (render time) |
+| Make web addresses written out in a mail clickable | feature | [#620](https://github.com/karatektus/pl_mail/issues/620) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1261](https://github.com/karatektus/pl_mail/pull/1261)). The maintainer's follow-up (90eafb0a: brackets counted once, more characters end an address) is backported here. Drop both at the rebase |
 | Make lists, fonts, sizes, colours and emoji with the browser's own commands, so undo works (two commits) | bug | [#1215](https://github.com/karatektus/pl_mail/issues/1215) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1217](https://github.com/karatektus/pl_mail/pull/1217)). Drop both at the rebase |
 | Keep Show as sent under the header while the mail scrolls | bug (UI) | [#1219](https://github.com/karatektus/pl_mail/issues/1219) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1220](https://github.com/karatektus/pl_mail/pull/1220)), as a link beside the date instead of a pinned row. Drop at the rebase |
 | Redraw a designed mail in the theme's colours on a dark sheet | feature | [#1232](https://github.com/karatektus/pl_mail/issues/1232) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1233](https://github.com/karatektus/pl_mail/pull/1233)). Drop both at the rebase |
 | Let archiving mark mail as read | feature | [#1242](https://github.com/karatektus/pl_mail/issues/1242), PR [#1243](https://github.com/karatektus/pl_mail/pull/1243) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1243](https://github.com/karatektus/pl_mail/pull/1243)); covers Send & archive and JMAP too. Same setting key. Drop at the rebase |
-| Copy a login code by clicking its card | feature | [#1248](https://github.com/karatektus/pl_mail/issues/1248) | PR [#1249](https://github.com/karatektus/pl_mail/pull/1249) open against milestone/v0.6.0 (branch `feat/copy-login-code`, rebased 2026-12-23); if still open at the rebase, take the branch's version. No setting, no migration, no backfill |
+| Copy a login code by clicking its card | feature | [#1248](https://github.com/karatektus/pl_mail/issues/1248) | merged into milestone/v0.6.0 on 2026-12-23 (PR [#1249](https://github.com/karatektus/pl_mail/pull/1249)), with the Copy button in Happening soon too. Drop at the rebase |
 
 ## Moving to v0.6.0
 
-What stays on `roby`: the CI commit, #1249 and #1261, the last two only while upstream has not
-merged them. Both change `docs/features/mail.md`, so the second one picked needs the German page's
-`translated-from` hash recomputed (`sha1sum docs/features/mail.md`).
+What stays on `roby`: the CI commit and this ledger. Everything else is in v0.6.0.
 
 - Live has run `Version20261217180000`, which upstream replaced with `Version20261224120000`. After
   the upgrade, drop `message.images_shown` and `message.shown_as_sent` and that version's row; copy
