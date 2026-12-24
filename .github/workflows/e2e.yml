@@ -72,7 +72,7 @@ name: E2E
 # collide over.
 on:
     push:
-        branches: ['milestone/**']
+        branches: ['milestone/**', roby]
     pull_request:
         branches: [main]
     workflow_dispatch:
