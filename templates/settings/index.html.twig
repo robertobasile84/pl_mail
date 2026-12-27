@@ -28,11 +28,6 @@ the links that leave the app (a provider's consent screen, an .ics download).
     <meta name="turbo-refresh-method" content="morph">
     <meta name="turbo-refresh-scroll" content="preserve">
 {% endblock %}
-{# 1Password's Safari extension makes this page scroll in jerks. The attribute on
-   <body> tells it to skip the whole page, so only a page that asks for no
-   password or code of its own may carry it. The keyring's unlock dialog is on
-   every page and is skipped with this one. #}
-{% block body_attributes %}{% if 'reading' == section %}data-1p-ignore{% endif %}{% endblock %}
 {# No override any more. This one existed to drop mail--mail-pane, and named
    `mercure` — an identifier that stopped existing when the controllers were
    grouped into directories, so settings pages have had no live updates since.

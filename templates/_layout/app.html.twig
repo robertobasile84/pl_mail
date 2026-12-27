@@ -330,7 +330,6 @@
     {# has-demo-bar: the fixed demo bar overlays the panes, so scrollers need
        room to bring their last row clear of it. See app.css. #}
     class="{% block body_class %}{% endblock %}{% if _user and demo.isEnabled %} has-demo-bar{% endif %}"
-    {% block body_attributes %}{% endblock %}
     {# ui--shortcuts is outside the block for the reason ui--tooltip is, and
        for somebody who has not switched the shortcuts off — an absent
        controller is the whole of "off", so there is no flag for the script to
