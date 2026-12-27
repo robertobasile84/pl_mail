@@ -828,6 +828,13 @@ export default class extends Controller {
             }
         }
 
+        // As AppearanceRenderer writes it: the main pane blurs a picture only.
+        if (this.root.style.getPropertyValue('--app-bg').trim().startsWith('url(')) {
+            this.root.style.setProperty('--main-blur', 'var(--pane-blur)');
+        } else {
+            this.root.style.removeProperty('--main-blur');
+        }
+
         if (this.hasBackgroundSolidSwatchTarget) {
             // The tile shows its colour whatever the kind — it is the swatch
             // for a choice that is still there when you look away — and shows

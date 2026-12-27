@@ -117,6 +117,27 @@ test.describe("background", () => {
         expect(inline).toBe("");
     });
 
+    test("the main pane blurs a picture, and not a colour", async ({ page }) => {
+        const mainBlur = () =>
+            page.locator(".main-pane").first().evaluate((pane) => getComputedStyle(pane).backdropFilter);
+
+        await page.evaluate(() => {
+            const slider = document.querySelector('[data-settings--appearance-field="paneBlur"]') as HTMLInputElement;
+
+            slider.value = "12";
+            slider.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        await page.locator('label:has(input[name="backgroundPreset"][value="fog"])').click();
+        await expect.poll(mainBlur).toBe("blur(12px)");
+        await liveThenReload(page);
+        expect(await mainBlur()).toBe("blur(12px)");
+
+        await page.locator('label:has(input[name="backgroundKind"][value="theme"])').click();
+        await expect.poll(mainBlur).toBe("blur(0px)");
+        await liveThenReload(page);
+        expect(await mainBlur()).toBe("blur(0px)");
+    });
+
     test("the opacity floor arrives and leaves with the background", async ({ page }) => {
         await page.evaluate(() => {
             const slider = document.querySelector(

@@ -206,6 +206,9 @@ choosing Compact on a phone never costs you tap-target area.
 | **Accent colour** | The single highlight colour, as a hex value |
 | **Background** | **Theme default**, a flat colour, one of eight supplied images, or **Upload image** |
 
+The main pane blurs only a picture. A colour or gradient looks the same blurred, and blurring it would
+only slow scrolling down.
+
 ### Two opacities, not one
 
 **Panel opacity** is the layout: the sidebar, the top bar, the main pane and the calendar. **Window

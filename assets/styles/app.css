@@ -191,6 +191,10 @@
        two groups are actually divided. */
     --popover-alpha: 1;
     --pane-blur:     0px;
+    /* The main pane's own blur: --pane-blur over a picture, none over a colour
+       or gradient, which looks the same blurred and is blurred again on every
+       frame the pane scrolls. */
+    --main-blur:     0px;
     --app-radius:    0.75rem;
     --density-row-y: 0.5rem;
     --density-gap:   0.75rem;
@@ -4831,8 +4835,8 @@ html {
 
 @utility main-pane {
     background-color: rgb(var(--rgb-main) / var(--main-alpha));
-    backdrop-filter: blur(var(--pane-blur));
-    -webkit-backdrop-filter: blur(var(--pane-blur));
+    backdrop-filter: blur(var(--main-blur));
+    -webkit-backdrop-filter: blur(var(--main-blur));
     border: 1px solid rgb(var(--rgb-border) / var(--border-alpha));
     border-radius: var(--app-radius);
     box-shadow: 0 6px 12px -6px rgb(var(--rgb-shadow) / var(--shadow-alpha)),

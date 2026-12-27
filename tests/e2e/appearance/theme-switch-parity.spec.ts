@@ -38,6 +38,7 @@ const KNOBS = new Set([
     "--main-alpha",
     "--pane-alpha",
     "--pane-blur",
+    "--main-blur",
     "--app-radius",
     "--density-row-y",
     "--density-gap",

@@ -1,4 +1,4 @@
-<!-- translated-from: features/appearance.md sha1:c3c474b2bfd7103da853464e3eb337df49a122f5 -->
+<!-- translated-from: features/appearance.md sha1:63e5affaebea5f8356192069c6d701a1a01c5dbb -->
 
 # Darstellung
 
@@ -228,6 +228,9 @@ wählst — **Kompakt** auf dem Telefon kostet dich also nie Fläche zum Antippe
 | **Text** | Textfarbe sowie **Gedämpft** und **Sehr blass**, oder **Automatisch ableiten**, damit diese beiden aus der Hauptfarbe errechnet werden |
 | **Akzentfarbe** | Die eine Signalfarbe, als Hexwert |
 | **Hintergrund** | **Theme-Standard**, eine einfarbige Fläche, eines von acht mitgelieferten Bildern, oder **Bild hochladen** |
+
+Der Hauptbereich zeichnet nur ein Bild weich. Eine Farbe oder ein Verlauf sieht weichgezeichnet
+gleich aus, und das Weichzeichnen würde nur das Scrollen bremsen.
 
 ### Zwei Deckkräfte statt einer
 
