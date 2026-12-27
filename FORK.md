@@ -27,6 +27,7 @@ Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` 
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
 | Fold the sender lists in settings, and remember how each was left | feature | not proposed yet | on `roby` |
 | Blur the main pane only over a picture | bug | not proposed yet | on `roby` |
+| Let 1Password skip the Reading settings page | trial | not proposed yet | dropped if Safari still scrolls in jerks |
 
 v0.6.0 took everything else: #966, #1157, #1189 (with #1187), #1192, #1194, #1217, #1220, #1233,
 #1243, #1249 and #1261.
