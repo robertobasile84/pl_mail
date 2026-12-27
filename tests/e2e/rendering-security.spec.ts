@@ -261,6 +261,9 @@ test.describe("K-06 · remote images", () => {
         await page.goto("/settings/reading");
         const entry = page.getByTestId("trusted-image-sender").filter({ hasText: "Everyone at e2e.test" });
         await expect(entry).toHaveCount(1);
+        // Folded behind its count until asked for.
+        await expect(entry).toBeHidden();
+        await page.getByTestId("trusted-image-senders-list").locator("summary").click();
         await entry.getByRole("button", { name: /Remove/ }).click();
         await expect(page.getByTestId("trusted-image-sender")).toHaveCount(0);
 

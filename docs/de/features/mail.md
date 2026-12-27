@@ -1,4 +1,4 @@
-<!-- translated-from: features/mail.md sha1:aaace3dd212a7f75bfe654b4ed7fd56e0b4c898f -->
+<!-- translated-from: features/mail.md sha1:e862c3fa7701532bac107d85831651a07fd2fcb3 -->
 
 # Mail
 
@@ -1533,7 +1533,8 @@ diesen Domains sind alle.
 **Einstellungen → Lesen & Schreiben → Lesen** listet unter **Absender, deren Bilder immer angezeigt
 werden** jeden Absender auf, dem du vertraut hast, jeden mit eigenem Entfernen-Knopf und **Alle
 entfernen** darüber. Das Feld über der Liste trägt Einträge von Hand ein, auch mehrere auf einmal,
-getrennt durch Kommas oder Leerzeichen. Ein Eintrag kann sein:
+getrennt durch Kommas oder Leerzeichen. Die Liste selbst ist hinter ihrer Anzahl eingeklappt; ein
+Klick auf die Anzahl öffnet sie. Ein Eintrag kann sein:
 
 - eine Adresse, `news@example.com`;
 - eine ganze Domain, `*@example.com` (oder einfach `example.com`), und zwar genau diese Domain,

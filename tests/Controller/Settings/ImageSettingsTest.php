@@ -113,7 +113,7 @@ final class ImageSettingsTest extends WebTestCase
     {
         $this->postTo('/settings/images/senders', ['entries' => "news@heise.de, stripe.com;\ninvoice+*@stripe.com *.bad.test"]);
 
-        self::assertResponseRedirects('/settings/reading#card-images');
+        self::assertResponseRedirects('/settings/reading?senders=1#card-images');
 
         $page = $this->client->followRedirect();
 
@@ -136,12 +136,28 @@ final class ImageSettingsTest extends WebTestCase
             '_token' => (string) $remove->filter('input[name="_token"]')->attr('value'),
         ]);
 
-        self::assertResponseRedirects('/settings/reading#card-images');
+        self::assertResponseRedirects('/settings/reading?senders=1#card-images');
         self::assertCount(1, $this->client->request('GET', '/settings/reading')->filter('[data-testid="trusted-image-sender"]'));
 
         $this->postTo('/settings/images/senders/clear', []);
 
         self::assertCount(0, $this->client->request('GET', '/settings/reading')->filter('[data-testid="trusted-image-sender"]'));
+    }
+
+    /** Folded behind its count on a visit, open again after a change so several can be pruned in a row. */
+    public function testTheListIsFoldedUntilAskedForAndStaysOpenAfterAChange(): void
+    {
+        $this->postTo('/settings/images/senders', ['entries' => 'news@heise.de stripe.com']);
+
+        $list = $this->client->followRedirect()->filter('[data-testid="trusted-image-senders-list"]');
+
+        self::assertNotNull($list->attr('open'));
+        self::assertSame('2 senders', trim($list->filter('summary')->text()));
+
+        $list = $this->client->request('GET', '/settings/reading')->filter('[data-testid="trusted-image-senders-list"]');
+
+        self::assertCount(1, $list);
+        self::assertNull($list->attr('open'));
     }
 
     /** Adding a sender is the dangerous direction, like the switch: no token, no entry. */
