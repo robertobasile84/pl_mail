@@ -17,6 +17,7 @@ use App\Domain\Enum\Mail\SwipeAction;
 use App\Domain\Enum\Mail\SwipeDirection;
 use App\Domain\Enum\User\ClockPlacement;
 use App\Domain\Enum\User\TabIconCountKind;
+use App\Entity\Mail\SenderExceptionPurpose;
 use App\Domain\Helper\TimezoneHelper;
 use App\Domain\Model\UserEntityModel;
 use App\Domain\Trait\TimestampableTrait;
@@ -1012,6 +1013,12 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
      * when it is not the default, so the key is absent for nearly everybody.
      */
     public const string SETTING_AUTO_ADVANCE = 'reading.auto_advance';
+
+    /**
+     * The sender lists on the settings page left open, as SenderExceptionPurpose
+     * values. Open rather than folded is stored, because folded is the default.
+     */
+    public const string SETTING_EXPANDED_SENDER_LISTS = 'settings.expanded_sender_lists';
 
     /**
      * Whether this person sends reactions (#1151). OFF unless switched on, and
@@ -2418,6 +2425,19 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
     }
 
     /**
+     * Virtual, out of the settings bag — see SETTING_EXPANDED_SENDER_LISTS.
+     *
+     * @var list<string>
+     */
+    public array $expandedSenderLists {
+        get {
+            $lists = $this->getSetting(self::SETTING_EXPANDED_SENDER_LISTS, []);
+
+            return true === is_array($lists) ? array_values(array_filter($lists, 'is_string')) : [];
+        }
+    }
+
+    /**
      * Virtual, out of the settings bag — see SETTING_SIDEBAR_ACCOUNT.
      *
      * @var list<int>
@@ -2602,6 +2622,18 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
         }
 
         return $this->setSetting(self::SETTING_SIDEBAR_COLLAPSED, $keys);
+    }
+
+    /** Nothing left open is the absent key. */
+    public function setSenderListExpanded(SenderExceptionPurpose $list, bool $expanded): static
+    {
+        $lists = array_values(array_diff($this->expandedSenderLists, [$list->value]));
+
+        if (true === $expanded) {
+            $lists[] = $list->value;
+        }
+
+        return $this->setSetting(self::SETTING_EXPANDED_SENDER_LISTS, [] === $lists ? null : $lists);
     }
 
     /**

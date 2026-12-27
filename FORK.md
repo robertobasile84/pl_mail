@@ -25,7 +25,7 @@ Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` 
 | Commit subject | Kind | Upstream | Status |
 |---|---|---|---|
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
-| Fold the list of senders whose images always show | feature | not proposed yet | on `roby` |
+| Fold the sender lists in settings, and remember how each was left | feature | not proposed yet | on `roby` |
 
 v0.6.0 took everything else: #966, #1157, #1189 (with #1187), #1192, #1194, #1217, #1220, #1233,
 #1243, #1249 and #1261.

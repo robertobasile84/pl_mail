@@ -130,9 +130,9 @@ final class ImageSettingsController extends AbstractController
         return $user;
     }
 
-    /** Back to the list, unfolded and scrolled to: it sits below the switch, often past the fold. */
+    /** Back to the list, scrolled to it: it sits below the switch, often past the fold. */
     private function backToCard(): Response
     {
-        return $this->redirectToRoute('app_settings_page', ['page' => 'reading', 'senders' => 1, '_fragment' => 'card-images']);
+        return $this->redirectToRoute('app_settings_page', ['page' => 'reading', '_fragment' => 'card-images']);
     }
 }
