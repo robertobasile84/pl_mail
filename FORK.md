@@ -28,7 +28,7 @@ Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` 
 | Keep list counts in the database instead of counting on every view (#1308) | backport, migration `20261226120000` | v0.6.1 | drops at v0.6.1 |
 | Ask conversation lists and tab counts by label ids (#1298) | backport | v0.6.1 | drops at v0.6.1 |
 | Let two writers of one conversation take turns (#1314) | backport, migration `20261227120000` | v0.6.1 | drops at v0.6.1 |
-| Fold the sender lists in settings, and remember how each was left | feature | not proposed yet | on `roby` |
+| Fold the sender lists in settings, and remember how each was left | feature | #1317, PR #1318 open | on `roby` |
 | Blur the main pane only over a picture | bug | not proposed yet | on `roby` |
 
 The two backported migrations are upstream's own files, unchanged. Going back to an image without them
