@@ -25,8 +25,14 @@ Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` 
 | Commit subject | Kind | Upstream | Status |
 |---|---|---|---|
 | Fork: CI on `roby` and this ledger | fork-only | never | kept |
+| Keep list counts in the database instead of counting on every view (#1308) | backport, migration `20261226120000` | v0.6.1 | drops at v0.6.1 |
+| Ask conversation lists and tab counts by label ids (#1298) | backport | v0.6.1 | drops at v0.6.1 |
+| Let two writers of one conversation take turns (#1314) | backport, migration `20261227120000` | v0.6.1 | drops at v0.6.1 |
 | Fold the sender lists in settings, and remember how each was left | feature | not proposed yet | on `roby` |
 | Blur the main pane only over a picture | bug | not proposed yet | on `roby` |
+
+The two backported migrations are upstream's own files, unchanged. Going back to an image without them
+means running their `down` first (newest first) or restoring the backup taken before the deploy.
 
 v0.6.0 took everything else: #966, #1157, #1189 (with #1187), #1192, #1194, #1217, #1220, #1233,
 #1243, #1249 and #1261.
