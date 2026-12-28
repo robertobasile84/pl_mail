@@ -124,6 +124,11 @@ final readonly class AppearanceRenderer
 
         if (null !== $background) {
             $variables['--app-bg'] = $background;
+
+            // Only a picture has anything to blur; see --main-blur in app.css.
+            if (true === str_starts_with($background, 'url(')) {
+                $variables['--main-blur'] = 'var(--pane-blur)';
+            }
         }
 
         if (null !== $appearance->inkColor) {

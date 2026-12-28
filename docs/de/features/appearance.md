@@ -1,4 +1,4 @@
-<!-- translated-from: features/appearance.md sha1:353048bc5422182189a1640fffa3d598d3431a67 -->
+<!-- translated-from: features/appearance.md sha1:de8a2ddf1513062afb7b6a7c196f9f8833051619 -->
 
 # Darstellung
 
@@ -233,6 +233,9 @@ Labels, die sonst eine eigene Zeile haben, stehen dort vor dem Betreff. Zeilen, 
 | **Text** | Textfarbe sowie **Gedämpft** und **Sehr blass**, oder **Automatisch ableiten**, damit diese beiden aus der Hauptfarbe errechnet werden |
 | **Akzentfarbe** | Die eine Signalfarbe, als Hexwert |
 | **Hintergrund** | **Theme-Standard**, eine einfarbige Fläche, eines von acht mitgelieferten Bildern, oder **Bild hochladen** |
+
+Der Hauptbereich zeichnet nur ein Bild weich. Eine Farbe oder ein Verlauf sieht weichgezeichnet
+gleich aus, und das Weichzeichnen würde nur das Scrollen bremsen.
 
 ### Zwei Deckkräfte statt einer
 

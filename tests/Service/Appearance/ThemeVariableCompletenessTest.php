@@ -119,6 +119,7 @@ final class ThemeVariableCompletenessTest extends TestCase
         '--pane-alpha',
         '--popover-alpha',
         '--pane-blur',
+        '--main-blur',
         '--app-radius',
         '--density-row-y',
         '--density-gap',
