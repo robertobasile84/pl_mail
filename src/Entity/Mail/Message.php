@@ -1579,17 +1579,21 @@ class Message extends MessageModel
      * locations until the folder it left is listed in full again, and the
      * older one, which the server no longer has, is the primary. Moving that
      * did nothing, and the mail stayed in the inbox on the server while plMail
-     * showed it filed.
+     * showed it filed. Mail that left the inbox and came back has two in the
+     * inbox itself for the same while: the higher UID is the later one.
      */
     public function locationToFile(): ?MessageLocation
     {
+        $inbox = null;
+
         foreach ($this->locations as $location) {
-            if (MailboxSpecialUse::INBOX === $location->mailbox->specialUse && null !== $location->imapUid) {
-                return $location;
+            if (MailboxSpecialUse::INBOX === $location->mailbox->specialUse && null !== $location->imapUid
+                && (null === $inbox || $location->imapUid > $inbox->imapUid)) {
+                $inbox = $location;
             }
         }
 
-        return $this->primaryLocation();
+        return $inbox ?? $this->primaryLocation();
     }
 
     /**

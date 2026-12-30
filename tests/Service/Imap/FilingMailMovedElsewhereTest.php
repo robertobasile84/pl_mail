@@ -19,6 +19,7 @@ use App\Tests\Support\Mail\SeedsMarkerFixtures;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 
@@ -123,6 +124,36 @@ final class FilingMailMovedElsewhereTest extends KernelTestCase
         $this->sweep($from);
 
         self::assertCount(1, $this->message()->locations);
+
+        $this->file($action);
+
+        $this->assertFiledIn($to);
+    }
+
+    /**
+     * Out of the inbox and back before either folder is listed again: two of
+     * the locations are in the inbox, and only the later UID is still there.
+     */
+    #[TestWith(['archive', 'Archive'])]
+    #[TestWith(['trash', 'Trash'])]
+    public function testFiledAfterLeavingTheInboxAndComingBack(string $action, string $to): void
+    {
+        foreach (['INBOX', 'Junk'] as $folder) {
+            $this->server->append($folder, $this->mail('neighbour'));
+        }
+
+        $uid = $this->server->append('INBOX', $this->mail('moved'));
+        $this->sync('INBOX');
+
+        $this->server->uidMove('INBOX', (string) $uid, 'Junk');
+        $this->sync('Junk');
+
+        $moved = $this->server->uidSearchHeader('Junk', 'Message-ID', 'moved@example.test');
+        self::assertCount(1, $moved);
+        $this->server->uidMove('Junk', (string) reset($moved), 'INBOX');
+        $this->sync('INBOX');
+
+        self::assertCount(3, $this->message()->locations, 'both copies that have gone are still on record');
 
         $this->file($action);
 

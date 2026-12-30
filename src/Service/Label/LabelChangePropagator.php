@@ -116,7 +116,7 @@ final readonly class LabelChangePropagator
      */
     public function archive(iterable $messages): void
     {
-        $this->dispatchFiling($messages, 'archive');
+        $this->dispatchFlags($messages, 'archive');
         $this->dispatchGmail($messages, ['add' => [], 'remove' => ['INBOX']]);
         $this->dispatchGraph($messages, fn (Account $account): ?int => $this->graphDestinationLabelId($account, LabelRole::Archive));
         $this->dispatchJmap($messages, add: [self::role(LabelRole::Archive)], remove: [self::role(LabelRole::Inbox)]);
@@ -127,7 +127,7 @@ final readonly class LabelChangePropagator
      */
     public function trash(iterable $messages): void
     {
-        $this->dispatchFiling($messages, 'trash');
+        $this->dispatchFlags($messages, 'trash');
         $this->dispatchGmail($messages, ['add' => ['TRASH'], 'remove' => ['INBOX']]);
         $this->dispatchGraph($messages, fn (Account $account): ?int => $this->graphDestinationLabelId($account, LabelRole::Trash));
         $this->dispatchJmap($messages, only: LabelRole::Trash);
@@ -641,61 +641,36 @@ final readonly class LabelChangePropagator
     }
 
     /**
-     * The IMAP half of archive() and trash(): the move of one copy of each
-     * message, the one Message::locationToFile() names.
-     *
-     * @param iterable<Message> $messages
-     */
-    private function dispatchFiling(iterable $messages, string $action): void
-    {
-        /** @var list<array{int,int,int}> $copies [message id, folder id, UID] */
-        $copies = [];
-
-        foreach ($messages as $message) {
-            $copy = $message->locationToFile();
-
-            if (null === $copy || null === $copy->imapUid || null === $message->id) {
-                continue;
-            }
-
-            $copies[] = [$message->id, (int) $copy->mailbox->id, $copy->imapUid];
-        }
-
-        if ([] !== $copies) {
-            $this->bus->dispatch(new ApplyImapFlagsMessage($action, $copies));
-        }
-    }
-
-    /**
      * @param iterable<Message> $messages
      */
     private function dispatchFlags(iterable $messages, string $action): void
     {
-        /** @var list<array{int,int,int}> $primaries [message id, folder id, UID] of each primary copy */
-        $primaries = [];
+        /** @var list<array{int,int,int}> $located [message id, folder id, UID] of one copy each */
+        $located = [];
 
         foreach ($messages as $message) {
-            $uid     = $message->imapUid;
-            $mailbox = $message->mailbox;
+            $copy = true === in_array($action, ['archive', 'trash'], true)
+                ? $message->locationToFile()
+                : $message->primaryLocation();
 
-            if (null === $uid || null === $mailbox || null === $message->id) {
+            if (null === $copy?->imapUid || null === $message->id) {
                 continue;
             }
 
             // The address travels with the job: it is where the copy is now,
             // and the job may run after it has moved.
-            $primaries[] = [$message->id, (int) $mailbox->id, $uid];
+            $located[] = [$message->id, (int) $copy->mailbox->id, $copy->imapUid];
         }
 
-        if ([] === $primaries) {
+        if ([] === $located) {
             return;
         }
 
         // A flag goes to every copy the server keeps, since IMAP keeps flags
-        // per copy (#415); a move moves the primary copy.
+        // per copy (#415); a move moves the one named above.
         $copies = true === in_array($action, ['flag', 'unflag', 'seen', 'unseen'], true)
-            ? $this->messageImapRepository->findCopiesOf(array_map(static fn (array $copy): int => $copy[0], $primaries))
-            : $primaries;
+            ? $this->messageImapRepository->findCopiesOf(array_map(static fn (array $copy): int => $copy[0], $located))
+            : $located;
 
         $this->bus->dispatch(new ApplyImapFlagsMessage($action, $copies));
     }
