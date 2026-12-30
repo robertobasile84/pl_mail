@@ -30,7 +30,7 @@ Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` 
 | Let two writers of one conversation take turns (#1314) | backport, migration `20261227120000` | v0.6.1 | drops at v0.6.1 |
 | Fold the sender lists in settings, and remember how each was left | feature | #1317, PR #1318 open | on `roby` |
 | Blur the main pane only over a picture | bug | not proposed yet | on `roby` |
-| Draw a picture in the size its sender declared | bug | not proposed yet | on `roby` |
+| Draw a picture in the size its sender declared | bug | #1362, PR #1365 open | on `roby` |
 
 The two backported migrations are upstream's own files, unchanged. Going back to an image without them
 means running their `down` first (newest first) or restoring the backup taken before the deploy.
