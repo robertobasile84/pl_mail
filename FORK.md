@@ -31,7 +31,7 @@ Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` 
 | Fold the sender lists in settings, and remember how each was left | feature | #1317, PR #1318 open | on `roby` |
 | Blur the main pane only over a picture | bug | not proposed yet | on `roby` |
 | Draw a picture in the size its sender declared | bug | #1362, PR #1365 open | on `roby` |
-| Archive and delete the copy that is in the inbox | bug | not proposed yet | on `roby` |
+| Forget the copy a move left behind when the mail turns up elsewhere | bug | #1366, PR #1367 (to be updated with this) | on `roby` |
 
 The two backported migrations are upstream's own files, unchanged. Going back to an image without them
 means running their `down` first (newest first) or restoring the backup taken before the deploy.
