@@ -109,13 +109,14 @@ final readonly class LabelChangePropagator
 
     /**
      * Archive = remove Inbox. IMAP messages physically move to the Archive
-     * folder (handler resolves the destination as before).
+     * folder (handler resolves the destination as before), out of the inbox
+     * where they have a copy there: see Message::locationToFile().
      *
      * @param iterable<Message> $messages
      */
     public function archive(iterable $messages): void
     {
-        $this->dispatchFlags($messages, 'archive');
+        $this->dispatchFiling($messages, 'archive');
         $this->dispatchGmail($messages, ['add' => [], 'remove' => ['INBOX']]);
         $this->dispatchGraph($messages, fn (Account $account): ?int => $this->graphDestinationLabelId($account, LabelRole::Archive));
         $this->dispatchJmap($messages, add: [self::role(LabelRole::Archive)], remove: [self::role(LabelRole::Inbox)]);
@@ -126,7 +127,7 @@ final readonly class LabelChangePropagator
      */
     public function trash(iterable $messages): void
     {
-        $this->dispatchFlags($messages, 'trash');
+        $this->dispatchFiling($messages, 'trash');
         $this->dispatchGmail($messages, ['add' => ['TRASH'], 'remove' => ['INBOX']]);
         $this->dispatchGraph($messages, fn (Account $account): ?int => $this->graphDestinationLabelId($account, LabelRole::Trash));
         $this->dispatchJmap($messages, only: LabelRole::Trash);
@@ -637,6 +638,32 @@ final readonly class LabelChangePropagator
         }
 
         return $list;
+    }
+
+    /**
+     * The IMAP half of archive() and trash(): the move of one copy of each
+     * message, the one Message::locationToFile() names.
+     *
+     * @param iterable<Message> $messages
+     */
+    private function dispatchFiling(iterable $messages, string $action): void
+    {
+        /** @var list<array{int,int,int}> $copies [message id, folder id, UID] */
+        $copies = [];
+
+        foreach ($messages as $message) {
+            $copy = $message->locationToFile();
+
+            if (null === $copy || null === $copy->imapUid || null === $message->id) {
+                continue;
+            }
+
+            $copies[] = [$message->id, (int) $copy->mailbox->id, $copy->imapUid];
+        }
+
+        if ([] !== $copies) {
+            $this->bus->dispatch(new ApplyImapFlagsMessage($action, $copies));
+        }
     }
 
     /**

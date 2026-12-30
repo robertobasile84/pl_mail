@@ -220,7 +220,7 @@ final readonly class ThreadStatusUpdater
 
         // Propagate BEFORE re-pointing mailboxes so the IMAP job captures
         // the correct source folders.
-        $this->propagator->archive($this->notAlreadyIn($messages, $archiveMailbox));
+        $this->propagator->archive($this->notFiledIn($messages, $archiveMailbox));
 
         foreach ($messages as $message) {
             // Archiving used to be "remove Inbox" and nothing else, which read
@@ -305,7 +305,7 @@ final readonly class ThreadStatusUpdater
 
         $trashMailbox = $trashLabel->bindingFor($account)?->mailbox;
 
-        $this->propagator->trash($this->notAlreadyIn($messages, $trashMailbox));
+        $this->propagator->trash($this->notFiledIn($messages, $trashMailbox));
 
         foreach ($messages as $message) {
             $message->addLabel($trashLabel);
@@ -1109,6 +1109,31 @@ final readonly class ThreadStatusUpdater
         return array_values(array_filter(
             $messages,
             static fn (Message $message): bool => null === $message->imapUid || $message->mailbox !== $mailbox,
+        ));
+    }
+
+    /**
+     * notAlreadyIn() for archiving and deleting, which move the inbox copy
+     * where there is one (Message::locationToFile()). Mail with a copy in the
+     * inbox is not filed yet, whatever other folder is on record for it.
+     *
+     * @param list<Message> $messages
+     *
+     * @return list<Message>
+     */
+    private function notFiledIn(array $messages, ?Mailbox $mailbox): array
+    {
+        if (null === $mailbox) {
+            return $messages;
+        }
+
+        return array_values(array_filter(
+            $messages,
+            static function (Message $message) use ($mailbox): bool {
+                $copy = $message->locationToFile();
+
+                return null === $copy?->imapUid || $copy->mailbox !== $mailbox;
+            },
         ));
     }
 

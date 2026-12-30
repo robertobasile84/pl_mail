@@ -8,6 +8,7 @@ use App\Domain\Enum\Crypto\MessageCrypto;
 use App\Domain\Enum\Crypto\PlaintextSource;
 use App\Domain\Enum\Crypto\SignatureState;
 use App\Domain\Enum\Mail\LabelRole;
+use App\Domain\Enum\Mail\MailboxSpecialUse;
 use App\Domain\Enum\Mail\ArrivalPlace;
 use App\Domain\Enum\Mail\ImageSize;
 use App\Domain\Enum\Mail\MessageCategory;
@@ -1568,6 +1569,27 @@ class Message extends MessageModel
         }
 
         return $first;
+    }
+
+    /**
+     * The copy archiving and deleting move: the one in the inbox where there
+     * is one, the primary otherwise.
+     *
+     * Not always the primary. Mail another client moves into the inbox has two
+     * locations until the folder it left is listed in full again, and the
+     * older one, which the server no longer has, is the primary. Moving that
+     * did nothing, and the mail stayed in the inbox on the server while plMail
+     * showed it filed.
+     */
+    public function locationToFile(): ?MessageLocation
+    {
+        foreach ($this->locations as $location) {
+            if (MailboxSpecialUse::INBOX === $location->mailbox->specialUse && null !== $location->imapUid) {
+                return $location;
+            }
+        }
+
+        return $this->primaryLocation();
     }
 
     /**
