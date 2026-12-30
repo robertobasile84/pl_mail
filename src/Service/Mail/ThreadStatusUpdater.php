@@ -220,7 +220,7 @@ final readonly class ThreadStatusUpdater
 
         // Propagate BEFORE re-pointing mailboxes so the IMAP job captures
         // the correct source folders.
-        $this->propagator->archive($this->notAlreadyIn($messages, $archiveMailbox, filing: true));
+        $this->propagator->archive($this->notAlreadyIn($messages, $archiveMailbox));
 
         foreach ($messages as $message) {
             // Archiving used to be "remove Inbox" and nothing else, which read
@@ -305,7 +305,7 @@ final readonly class ThreadStatusUpdater
 
         $trashMailbox = $trashLabel->bindingFor($account)?->mailbox;
 
-        $this->propagator->trash($this->notAlreadyIn($messages, $trashMailbox, filing: true));
+        $this->propagator->trash($this->notAlreadyIn($messages, $trashMailbox));
 
         foreach ($messages as $message) {
             $message->addLabel($trashLabel);
@@ -1096,13 +1096,11 @@ final readonly class ThreadStatusUpdater
      * folder, which IMAP refuses (#269, see ApplyImapFlagsHandler::processMailbox()).
      * Their labels change all the same; only the move is left out.
      *
-     * $filing asks about the copy archiving and deleting move.
-     *
      * @param list<Message> $messages
      *
      * @return list<Message>
      */
-    private function notAlreadyIn(array $messages, ?Mailbox $mailbox, bool $filing = false): array
+    private function notAlreadyIn(array $messages, ?Mailbox $mailbox): array
     {
         if (null === $mailbox) {
             return $messages;
@@ -1110,11 +1108,7 @@ final readonly class ThreadStatusUpdater
 
         return array_values(array_filter(
             $messages,
-            static function (Message $message) use ($mailbox, $filing): bool {
-                $copy = true === $filing ? $message->locationToFile() : $message->primaryLocation();
-
-                return null === $copy?->imapUid || $copy->mailbox !== $mailbox;
-            },
+            static fn (Message $message): bool => null === $message->imapUid || $message->mailbox !== $mailbox,
         ));
     }
 

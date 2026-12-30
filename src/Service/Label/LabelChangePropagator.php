@@ -109,8 +109,7 @@ final readonly class LabelChangePropagator
 
     /**
      * Archive = remove Inbox. IMAP messages physically move to the Archive
-     * folder (handler resolves the destination as before), out of the inbox
-     * where they have a copy there: see Message::locationToFile().
+     * folder (handler resolves the destination as before).
      *
      * @param iterable<Message> $messages
      */
@@ -645,32 +644,31 @@ final readonly class LabelChangePropagator
      */
     private function dispatchFlags(iterable $messages, string $action): void
     {
-        /** @var list<array{int,int,int}> $located [message id, folder id, UID] of one copy each */
-        $located = [];
+        /** @var list<array{int,int,int}> $primaries [message id, folder id, UID] of each primary copy */
+        $primaries = [];
 
         foreach ($messages as $message) {
-            $copy = true === in_array($action, ['archive', 'trash'], true)
-                ? $message->locationToFile()
-                : $message->primaryLocation();
+            $uid     = $message->imapUid;
+            $mailbox = $message->mailbox;
 
-            if (null === $copy?->imapUid || null === $message->id) {
+            if (null === $uid || null === $mailbox || null === $message->id) {
                 continue;
             }
 
             // The address travels with the job: it is where the copy is now,
             // and the job may run after it has moved.
-            $located[] = [$message->id, (int) $copy->mailbox->id, $copy->imapUid];
+            $primaries[] = [$message->id, (int) $mailbox->id, $uid];
         }
 
-        if ([] === $located) {
+        if ([] === $primaries) {
             return;
         }
 
         // A flag goes to every copy the server keeps, since IMAP keeps flags
-        // per copy (#415); a move moves the one named above.
+        // per copy (#415); a move moves the primary copy.
         $copies = true === in_array($action, ['flag', 'unflag', 'seen', 'unseen'], true)
-            ? $this->messageImapRepository->findCopiesOf(array_map(static fn (array $copy): int => $copy[0], $located))
-            : $located;
+            ? $this->messageImapRepository->findCopiesOf(array_map(static fn (array $copy): int => $copy[0], $primaries))
+            : $primaries;
 
         $this->bus->dispatch(new ApplyImapFlagsMessage($action, $copies));
     }
