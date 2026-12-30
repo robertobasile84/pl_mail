@@ -1,4 +1,4 @@
-<!-- translated-from: features/mail.md sha1:2faba4864cc1bb10fe83e92fbe75aaa89eca37d8 -->
+<!-- translated-from: features/mail.md sha1:7e2436c59a8cd9baaba85c9c90eb9b6b46af9703 -->
 
 # Mail
 
@@ -604,9 +604,9 @@ ungelesener Zeilen und die Zahl der Vorschauzeilen.
 
 **Absenderkreise lassen sich nicht abschalten, nur leeren.** Dieser Kreis *ist* das Auswahlkästchen
 der Zeile: Das eigentliche Eingabefeld sitzt dahinter, und jede Sammelaktion in der Werkzeugleiste
-liest es. Ihn auszuschalten übermalt die Identität — Farbe und Buchstabe gehen — und lässt einen
-schlichten umrandeten Kreis an derselben Stelle stehen, sodass Auswahlfläche und Geometrie der Zeile
-genau dort bleiben, wo sie waren.
+liest es. Ihn auszuschalten übermalt die Identität — Farbe und Buchstabe gehen — und lässt ein
+kleines quadratisches Kästchen stehen, wie das in der Werkzeugleiste. Die Fläche, die den Klick
+annimmt, bleibt so groß wie der Kreis, und die Zeile behält ihre Höhe.
 
 **Die Konto-Ecke taucht nur in einer Liste auf, die Konten mischt.** Auf einer Installation mit einem
 einzigen Konto wurde sie nie gezeichnet, und sie einzuschalten lässt sie nicht erscheinen.

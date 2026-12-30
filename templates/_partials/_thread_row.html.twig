@@ -524,7 +524,8 @@ be a worse regression than the one this feature fixes.
            Colour comes from the address and is never stored, so it is the same
            circle for the same person on every device — see
            SenderAvatarExtension. #}
-        <label class="relative z-10 pointer-events-auto shrink-0 cursor-pointer group/avatar"
+        <label data-row-select
+               class="relative z-10 pointer-events-auto shrink-0 cursor-pointer group/avatar"
                data-action="mousedown->mail--message-row#keepTextSelection click->mail--message-row#pickModified">
             {# `click` before `change`: the click knows whether Shift was held,
                which is what makes it a range (#667); the change tells the
@@ -541,7 +542,7 @@ be a worse regression than the one this feature fixes.
             >
 
             {# `data-row-avatar-face`: the hook the "sender discs off" setting
-               paints a plain circle over. It cannot be hidden — see app.css —
+               paints an empty checkbox over. It cannot be hidden — see app.css —
                because this element's sibling input is the row's checkbox. #}
             {# The picture, when there is one, sits inside the same circle over
                the initial — so the hover tick and the "discs off" paint keep
@@ -556,7 +557,8 @@ be a worse regression than the one this feature fixes.
                          {{ senderSeed|avatar_tone }}"
                   aria-hidden="true">{{ sender|avatar_initial(senderSeed) }}{{ pictures.image(senderPicture) }}</span>
 
-            <span class="absolute inset-0 flex items-center justify-center rounded-full
+            <span data-row-tick
+                  class="absolute inset-0 flex items-center justify-center rounded-full
                          bg-accent text-accent-ink
                          opacity-0 transition-opacity
                          peer-checked:opacity-100 group-hover/avatar:opacity-100

@@ -6960,25 +6960,70 @@ html {
    Not `display: none`: the disc IS the row's checkbox — the real input is
    sr-only behind it, and every bulk action in the toolbar reads it — so hiding
    it would take selection away along with the colour. An overlay in the same
-   slot covers the tone and the initial and leaves a plain outlined circle
-   behind, so the row keeps its geometry and its click target. The check
-   overlay is a SIBLING of this element and painted after it, so a selected or
-   hovered row still shows its tick.
+   slot covers the tone and the initial, and the slot shrinks to the toolbar's
+   own checkbox: a 1rem square in the same colours. `--list-avatar-hide` is 0
+   or 1, so every size below is worked out from it, and with the discs on each
+   one comes to what the utilities on the element already say.
+
+   The label keeps the disc's height, so a row is as tall either way, and its
+   ::before keeps the disc's width for the pointer.
 */
-[data-row-avatar-face] {
+[data-row-select] {
+    --row-box: calc(2.25rem - var(--list-avatar-hide) * 1.25rem);
+    --row-box-radius: calc(1.125rem - var(--list-avatar-hide) * 0.875rem);
+
+    display: grid;
+    place-items: center;
+    width: var(--row-box);
+    height: 2.25rem;
+}
+
+[data-row-select]::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--list-avatar-hide) * -0.625rem);
+}
+
+[data-row-avatar-face],
+[data-row-tick] {
+    grid-area: 1 / 1;
     position: relative;
+    inset: auto;
+    width: var(--row-box);
+    height: var(--row-box);
+    border-radius: var(--row-box-radius);
+}
+
+[data-row-tick] > i {
+    font-size: calc(0.75rem - var(--list-avatar-hide) * 0.125rem);
 }
 
 [data-row-avatar-face]::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 9999px;
-    background-color: rgb(var(--rgb-surface));
-    box-shadow: inset 0 0 0 1px rgb(var(--rgb-line) / 0.45);
+    border: 1px solid rgb(var(--rgb-field-border) / var(--field-border-alpha));
+    border-radius: inherit;
+    /* The field's fill is see-through, and the disc is behind it. */
+    background: linear-gradient(rgb(var(--rgb-field) / var(--field-alpha)) 0 0) rgb(var(--rgb-surface));
     opacity: var(--list-avatar-hide);
-    transition: opacity 150ms;
+    transition: opacity 150ms, border-color 100ms;
     pointer-events: none;
+}
+
+/* A disc turns into a tick under the pointer, to say it can be ticked. A box
+   says so by itself, and a tick in it would read as ticked: only its edge
+   answers, like the toolbar's. */
+[data-row-select]:hover input:not(:checked) ~ [data-row-avatar-face] {
+    opacity: var(--list-avatar-hide);
+
+    &::after {
+        border-color: rgb(var(--rgb-accent));
+    }
+}
+
+[data-row-select]:hover input:not(:checked) ~ [data-row-tick] {
+    opacity: calc(1 - var(--list-avatar-hide));
 }
 
 /*
