@@ -19,8 +19,7 @@ Rules:
 
 ## Ledger
 
-Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` and
-`backup/roby-0.4.5`.
+Base: `v0.6.0`.
 
 | Commit subject | Kind | Upstream | Status |
 |---|---|---|---|
