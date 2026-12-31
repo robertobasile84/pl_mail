@@ -101,6 +101,7 @@ final class ImageProxyAccessTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertNotEmpty($client->getRequest()->cookies->all(), 'the request carried the session cookie');
-        self::assertFalse($client->getRequest()->hasSession(true), 'the proxy opened the reader\'s session');
+        // Symfony adds this to a response whose request used the session.
+        self::assertFalse($client->getResponse()->headers->hasCacheControlDirective('must-revalidate'), 'the proxy used the reader\'s session');
     }
 }

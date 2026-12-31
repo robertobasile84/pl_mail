@@ -86,8 +86,8 @@ final class InlineAttachmentAccessTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertNotEmpty($this->client->getRequest()->cookies->all(), 'the request carried the session cookie');
-        self::assertFalse($this->client->getRequest()->hasSession(true), 'the image opened the reader\'s session');
-        self::assertStringNotContainsString('max-age=0', (string) $this->client->getResponse()->headers->get('Cache-Control'));
+        // Symfony adds this to a response whose request used the session.
+        self::assertFalse($this->client->getResponse()->headers->hasCacheControlDirective('must-revalidate'), 'the image used the reader\'s session');
     }
 
     public function testWithoutASignatureTheImageIsNotThere(): void
