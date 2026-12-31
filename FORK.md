@@ -31,6 +31,7 @@ Base: `v0.6.0`.
 | Blur the main pane only over a picture | bug | not proposed yet | on `roby` |
 | Draw a picture in the size its sender declared | bug | #1362, PR #1365 merged | drops at v0.6.1 |
 | Forget the copy a move left behind when the mail turns up elsewhere | bug | #1366, PR #1367 open | on `roby` |
+| Count what another client changed before it moved the mail | bug | not proposed yet, builds on #1367; branch `fix/moved-copy-flags` | on `roby` |
 | Keep a message's pictures off the reader's session | bug | #1370, PR #1371 merged | drops at v0.6.1 |
 | Sender discs off leaves a square checkbox, like the toolbar's | feature | #1368, PR #1373 open; at v0.6.1 use branch `feat/1368-square-checkbox`, rebuilt on upstream's Dense rows, not this commit | on `roby` |
 | A Quote button sets the writer's chosen lines off with a bar | feature | not proposed yet | on `roby` |
