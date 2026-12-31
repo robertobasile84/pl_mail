@@ -25,9 +25,10 @@
  * What is kept is the CSS that formats text: weight, style, decoration,
  * superscript and subscript, colour, highlight, font and size. What goes is the
  * CSS that lays out the source page — margins, line height, widths, positions —
- * and two colours that are the source's defaults rather than a choice: black
- * text, which turns into black on dark in dark mode, and a white or
- * transparent background. Classes always go: the stylesheet they point at is
+ * and what is the source's default rather than a choice: black text, which
+ * turns into black on dark in dark mode; white or light grey text, copied out
+ * of an app in dark mode, which the recipient would read on white; a white or
+ * transparent background; and the size `medium`. Classes always go: the stylesheet they point at is
  * not sent, and inside the editor they would meet the app's own CSS, where a
  * pasted `class="hidden"` makes text disappear.
  *
@@ -79,6 +80,8 @@ export function cleanPastedMarkup(html) {
     for (const element of body.querySelectorAll('*')) {
         styles.set(element, effectiveStyle(element, fromSheets.get(element)));
     }
+
+    dropContextDefaults(styles);
 
     body.querySelectorAll(DROPPED).forEach((node) => node.remove());
     removeComments(body);
@@ -168,6 +171,53 @@ function effectiveStyle(element, fromSheet) {
     }
 
     return style;
+}
+
+/**
+ * The defaults that depend on what is around them: light text is a choice on a
+ * highlight, and `medium` is one inside another size or on a heading.
+ */
+function dropContextDefaults(styles) {
+    const declaredAround = (element, property) => {
+        for (let node = element; null !== node; node = node.parentElement) {
+            const value = styles.get(node)?.get(property);
+
+            if (undefined !== value && false === isDefault(property, value)
+                && false === ('font-size' === property && 'medium' === value)) {
+                return true;
+            }
+        }
+
+        return false;
+    };
+
+    const light = [...styles].filter(([element, style]) => isLightGrey(style.get('color'))
+        && false === declaredAround(element, 'background-color'));
+    const medium = [...styles].filter(([element, style]) => 'medium' === style.get('font-size')
+        && false === /^H[1-6]$/.test(element.tagName)
+        && false === declaredAround(element, 'font-size'));
+
+    light.forEach(([, style]) => style.delete('color'));
+    medium.forEach(([, style]) => style.delete('font-size'));
+}
+
+/** White, or a grey too light to read on white. A light yellow is a colour. */
+function isLightGrey(value) {
+    if (undefined === value) {
+        return false;
+    }
+
+    const context = document.createElement('canvas').getContext('2d');
+    context.fillStyle = '#000000';
+    context.fillStyle = value;
+
+    // #rrggbb, or rgba() when it is translucent.
+    const written = context.fillStyle;
+    const channels = written.startsWith('#')
+        ? [1, 3, 5].map((at) => parseInt(written.slice(at, at + 2), 16))
+        : (written.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+
+    return 3 === channels.length && Math.min(...channels) >= 190 && Math.max(...channels) - Math.min(...channels) <= 25;
 }
 
 function rewrite(element, style, doc) {

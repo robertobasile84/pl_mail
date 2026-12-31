@@ -1730,7 +1730,8 @@ strikethrough, superscript and subscript, text colour, highlighting, font and si
 whether the source app marks them with tags, inline styles or a stylesheet of its own (Google Docs,
 Word, Pages and TextEdit do it each a different way). The source page's layout does not: margins,
 line spacing, widths, its stylesheet and class names, and plain black text or a white background,
-which would stay black on a dark screen. Lines that sat directly under each other in the source stay
+which would stay black on a dark screen. White or light grey text goes too, unless it is on a
+highlight: copied out of an app in dark mode, it could not be read on the recipient's white. Lines that sat directly under each other in the source stay
 that way, and an empty line stays one empty line.
 
 Some apps also put a picture of what you copied on the clipboard. When there is text, the text is

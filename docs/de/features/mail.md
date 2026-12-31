@@ -1,4 +1,4 @@
-<!-- translated-from: features/mail.md sha1:717c400c0fa76862b832c8ada7f85490167915ce -->
+<!-- translated-from: features/mail.md sha1:afacd75be697f41645f12adb4608471efc776b85 -->
 
 # Mail
 
@@ -1899,7 +1899,8 @@ und -größe kommen mit, ob die Quelle sie mit Tags, mit Inline-Styles oder mit 
 Stylesheet auszeichnet (Google Docs, Word, Pages und TextEdit machen es jeweils anders). Das Layout
 der Quelle kommt nicht mit: Abstände, Zeilenabstand, Breiten, ihr Stylesheet und ihre Klassennamen,
 und schlicht schwarzer Text oder ein weißer Hintergrund, die auf einem dunklen Bildschirm schwarz
-blieben. Zeilen, die in der Quelle direkt untereinander standen, tun das auch hier, und eine leere
+blieben. Auch weißer oder hellgrauer Text bleibt weg, außer auf einer Hervorhebung: aus einer App im
+Dunkelmodus kopiert, wäre er beim Empfänger auf Weiß nicht zu lesen. Zeilen, die in der Quelle direkt untereinander standen, tun das auch hier, und eine leere
 Zeile bleibt eine leere Zeile.
 
 Manche Apps legen zusätzlich ein Bild des Kopierten in die Zwischenablage. Ist Text da, wird der Text
