@@ -32,8 +32,8 @@ Base: `v0.6.0`. Older histories are on `backup/roby-0.5.1`, `backup/roby-0.5.0` 
 | Blur the main pane only over a picture | bug | not proposed yet | on `roby` |
 | Draw a picture in the size its sender declared | bug | #1362, PR #1365 open | on `roby` |
 | Forget the copy a move left behind when the mail turns up elsewhere | bug | #1366, PR #1367 open | on `roby` |
-| Keep a message's pictures off the reader's session | bug | not proposed yet: Roberto tries it first (branch `fix/mail-images-session-lock`) | on `roby` |
-| Sender discs off leaves a square checkbox, like the toolbar's | feature | not proposed: Roberto tries it first (upstream's #1294 in v0.6.1 does it for Dense rows only, expect a conflict in `_thread_row.html.twig` and `app.css`) | on `roby` |
+| Keep a message's pictures off the reader's session | bug | #1370, PR #1371 open | on `roby` |
+| Sender discs off leaves a square checkbox, like the toolbar's | feature | #1368, no PR until it is `accepted` (upstream's #1294 in v0.6.1 does it for Dense rows only, expect a conflict in `_thread_row.html.twig` and `app.css`) | on `roby` |
 
 The two backported migrations are upstream's own files, unchanged. Going back to an image without them
 means running their `down` first (newest first) or restoring the backup taken before the deploy.
