@@ -1,4 +1,4 @@
-<!-- translated-from: features/mail.md sha1:77262dca2b8cd1836f71121e63e6f36b319b0067 -->
+<!-- translated-from: features/mail.md sha1:4524eeb71b8f9c9edbbe31c0dd9f9e7e80434725 -->
 
 # Mail
 
@@ -605,11 +605,9 @@ ungelesener Zeilen und die Zahl der Vorschauzeilen.
 
 **Absenderkreise lassen sich nicht abschalten, nur leeren.** Dieser Kreis *ist* das Auswahlkästchen
 der Zeile: Das eigentliche Eingabefeld sitzt dahinter, und jede Sammelaktion in der Werkzeugleiste
-liest es. Ihn auszuschalten übermalt die Identität — Farbe und Buchstabe gehen — und lässt einen
-schlichten umrandeten Kreis an derselben Stelle stehen, sodass Auswahlfläche und Geometrie der Zeile
-genau dort bleiben, wo sie waren. In einer einzeiligen Zeile bei
-[Dichte **Dicht**](appearance.md#dichte-und-wie-ein-bereich-seine-eigene-bekommt) ist es ein kleines
-quadratisches Kästchen.
+liest es. Ihn auszuschalten übermalt die Identität — Farbe und Buchstabe gehen — und lässt ein
+kleines quadratisches Kästchen stehen, wie das in der Werkzeugleiste. Die Fläche, die den Klick
+annimmt, bleibt so groß wie der Kreis, und die Zeile behält ihre Höhe.
 
 **Die Konto-Ecke taucht nur in einer Liste auf, die Konten mischt.** Auf einer Installation mit einem
 einzigen Konto wurde sie nie gezeichnet, und sie einzuschalten lässt sie nicht erscheinen.
@@ -1537,7 +1535,8 @@ diesen Domains sind alle.
 **Einstellungen → Lesen & Schreiben → Lesen** listet unter **Absender, deren Bilder immer angezeigt
 werden** jeden Absender auf, dem du vertraut hast, jeden mit eigenem Entfernen-Knopf und **Alle
 entfernen** darüber. Das Feld über der Liste trägt Einträge von Hand ein, auch mehrere auf einmal,
-getrennt durch Kommas oder Leerzeichen. Ein Eintrag kann sein:
+getrennt durch Kommas oder Leerzeichen. Die Liste ist hinter ihrer Anzahl eingeklappt, bis du sie
+öffnest, und bleibt so, wie du sie verlässt. Ein Eintrag kann sein:
 
 - eine Adresse, `news@example.com`;
 - eine ganze Domain, `*@example.com` (oder einfach `example.com`), und zwar genau diese Domain,

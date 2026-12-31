@@ -544,9 +544,8 @@ corner, sender discs, unread emphasis and number of preview lines from here.
 
 **Sender discs cannot be switched off, only emptied.** That disc *is* the row's checkbox: the real
 input sits behind it and every bulk action in the toolbar reads it. Switching it off paints over the
-identity — the colour and the letter go — and leaves a plain outlined circle in the same place, so
-the selection target and the row's geometry are exactly where they were. In a one-line row at
-[Dense density](appearance.md#density-and-giving-a-pane-its-own) it is a small square checkbox.
+identity — the colour and the letter go — and leaves a small square checkbox like the one in the
+toolbar. The area that takes the click stays as large as the disc, and the row keeps its height.
 
 **The account corner only ever appears in a list that mixes accounts.** On a single-account install
 it has never been drawn, and switching it on will not make it appear.
@@ -1402,7 +1401,8 @@ domains is everyone.
 **Settings → Reading & writing → Reading** lists every sender you trusted, under **Senders whose
 images always show**, each with its own remove button and **Remove all** above them. The field
 above the list adds entries by hand, several at once if you separate them with commas or spaces.
-An entry can be:
+The list is folded behind its count until you open it, and stays the way you left it. An entry can
+be:
 
 - an address, `news@example.com`;
 - a whole domain, `*@example.com` (or just `example.com`), which is exactly that domain and not
