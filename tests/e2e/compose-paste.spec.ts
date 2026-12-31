@@ -157,6 +157,38 @@ test.describe("pasting into the composer", () => {
         await expect(editor.getByText("kursiv")).toHaveCSS("font-style", "italic");
     });
 
+    /**
+     * Copied out of an app in dark mode: white on the writer's dark screen,
+     * and nothing at all on the recipient's white one.
+     */
+    test("white text from a dark app takes the composer's colour and size", async ({ page }) => {
+        const editor = await openCompose(page);
+
+        await paste(
+            page,
+            '<p style="color: rgb(255, 255, 255); font-size: medium">Hello Dana</p>'
+            + '<ol style="color: rgb(232, 234, 237); font-size: medium"><li><span style="font-size: medium">red paint</span></li></ol>'
+            + '<p style="color: rgba(255, 255, 255, 0.85)">See you</p>'
+            + '<p><span style="color: #ffff00">sun</span> <span style="background-color: #1a1a80; color: #ffffff">badge</span>'
+            + ' <span style="font-size: 24px">big <span style="font-size: medium">small</span></span></p>',
+        );
+
+        const sizeOf = (text: string) => editor.getByText(text, { exact: true }).evaluate((node) => getComputedStyle(node).fontSize);
+        const plain = await editor.evaluate((node) => getComputedStyle(node).color);
+
+        for (const text of ["Hello Dana", "red paint", "See you"]) {
+            await expect(editor.getByText(text, { exact: true })).toHaveCSS("color", plain);
+        }
+
+        expect(await editor.innerHTML()).not.toMatch(/rgba?\((255, 255, 255, 0\.85|232)/);
+        expect(await sizeOf("red paint")).toBe(await sizeOf("Hello Dana"));
+
+        // Chosen, not a default: a colour, white on a highlight, a size inside another.
+        await expect(editor.getByText("sun", { exact: true })).toHaveCSS("color", "rgb(255, 255, 0)");
+        await expect(editor.getByText("badge", { exact: true })).toHaveCSS("color", "rgb(255, 255, 255)");
+        expect(await editor.getByText("small", { exact: true }).getAttribute("style")).toContain("medium");
+    });
+
     /** Word's empty paragraph is one blank line, not a gap on top of two gaps. */
     test("a Word blank line stays one blank line", async ({ page }) => {
         const editor = await openCompose(page);
