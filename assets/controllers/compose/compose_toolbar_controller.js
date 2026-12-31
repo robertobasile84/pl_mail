@@ -237,8 +237,21 @@ export default class extends Controller {
     underline() { this._exec('underline'); }
     undo()      { this._exec('undo'); }
     redo()      { this._exec('redo'); }
-    outdent()   { this._exec('outdent'); }
-    indent()    { this._exec('indent'); }
+    outdent()   { this._execIndent('outdent'); }
+    indent()    { this._execIndent('indent'); }
+
+    /**
+     * With styleWithCSS Firefox indents by a margin. Without it, it writes a
+     * bare <blockquote>, which nothing can tell from the answered message.
+     */
+    _execIndent(command) {
+        this._focusEditor();
+        document.execCommand('styleWithCSS', false, 'true');
+        document.execCommand(command, false, null);
+        document.execCommand('styleWithCSS', false, 'false');
+        this._updateButtonState();
+        this._syncHiddenInput();
+    }
 
     alignLeft()    { this._exec('justifyLeft'); }
     alignCenter()  { this._exec('justifyCenter'); }
