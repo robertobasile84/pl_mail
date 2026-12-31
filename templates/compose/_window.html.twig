@@ -1132,6 +1132,7 @@ Variables: form, message, ctx (an App\Domain\DTO\Mail\ComposeContext)
                         { action: 'unorderedList',  icon: 'fa-list-ul',      label: 'compose.list.unordered'  },
                         { action: 'outdent',        icon: 'fa-outdent',      label: 'compose.outdent'         },
                         { action: 'indent',         icon: 'fa-indent',       label: 'compose.indent'          },
+                        { action: 'quote',          icon: 'fa-quote-left',   label: 'compose.quote_lines', target: 'quoteBtn' },
                         { divider: true },
                         { action: 'pastePlain',     icon: 'fa-paste',        label: 'compose.paste_plain'     },
                         { action: 'undo',           icon: 'fa-rotate-left',  label: 'compose.undo'            },
@@ -1143,6 +1144,7 @@ Variables: form, message, ctx (an App\Domain\DTO\Mail\ComposeContext)
                             <div class="hidden md:block w-px h-4 bg-line mx-1 shrink-0"></div>
                         {% else %}
                             <button type="button" data-compose--compose-toolbar-action
+                                    {{ item.target is defined ? ('data-compose--compose-toolbar-target="' ~ item.target ~ '"')|raw }}
                                     data-action="click->compose--compose-toolbar#{{ item.action }}"
                                     class="{{ tb }}"
                                     title="{{ item.label|trans }}"
