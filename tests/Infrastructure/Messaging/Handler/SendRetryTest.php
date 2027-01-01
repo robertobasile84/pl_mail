@@ -38,6 +38,7 @@ use App\Service\Mail\MailChangeRecorder;
 use App\Service\Mail\MailSenderRegistry;
 use App\Service\Mail\RawMessageResolver;
 use App\Service\Mail\SendAndArchive;
+use App\Service\Mail\SendsUnderWay;
 use App\Service\Mail\SendOutcomeNotifier;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -454,6 +455,7 @@ final class SendRetryTest extends KernelTestCase
             $this->notifier(),
             $container->get(SendAndArchive::class),
             new NullLogger(),
+            self::getContainer()->get(SendsUnderWay::class),
         );
     }
 
@@ -464,6 +466,7 @@ final class SendRetryTest extends KernelTestCase
             self::getContainer()->get(MessageSendRepository::class),
             $this->em,
             $this->notifier(),
+            self::getContainer()->get(SendsUnderWay::class),
         );
     }
 
