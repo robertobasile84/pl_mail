@@ -86,6 +86,7 @@ framework:
             - integration-picker
             - labels_view_toggle
             - message_translation
+            - settings-sender-list
             - sidebar_state
             - tasks_toggle
             - thread_summary
