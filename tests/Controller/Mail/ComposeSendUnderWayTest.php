@@ -120,12 +120,14 @@ final class ComposeSendUnderWayTest extends WebTestCase
         $sent = $this->em->find(Message::class, $draft->id);
         $kept = $this->em->getRepository(Message::class)->findOneBy(['account' => $draft->account->id], ['id' => 'DESC']);
 
-        self::assertStringNotContainsString('one more thing', (string) $sent?->bodyHtml);
-        self::assertNotNull($sent?->sentAt);
-        self::assertStringContainsString('one more thing', (string) $kept?->bodyHtml);
-        self::assertNull($kept?->sentAt);
-        self::assertTrue($kept?->isDraft());
-        self::assertSame($sent?->thread?->id, $kept?->thread?->id);
+        self::assertInstanceOf(Message::class, $sent);
+        self::assertInstanceOf(Message::class, $kept);
+        self::assertStringNotContainsString('one more thing', (string) $sent->bodyHtml);
+        self::assertNotNull($sent->sentAt);
+        self::assertStringContainsString('one more thing', (string) $kept->bodyHtml);
+        self::assertNull($kept->sentAt);
+        self::assertTrue($kept->isDraft());
+        self::assertSame($sent->thread?->id, $kept->thread?->id);
     }
 
     // ── Helpers ──────────────────────────────────────────────────────────────
