@@ -7325,6 +7325,10 @@ html[data-list-star="always"] [data-row-star] {
    the pointer down the list moves nothing but the end of the preview. The
    labels and files under it are faded out instead of narrowed: narrower, they
    could wrap, and the row would grow under the pointer.
+
+   A mask lifts what it is on above the row's own link, which would then never
+   get the click. So whatever is faded lets the pointer through; the chips and
+   buttons inside ask for theirs back with `pointer-events-auto`.
 */
 .group:has(.row-actions) {
     --row-actions-n: 0;
@@ -7370,6 +7374,7 @@ html[data-list-star="always"] [data-row-star] {
             @variant row-line {
                 --row-covered: max(0px, calc(var(--row-actions-n) * 2.125rem - 6.25rem));
                 mask-image: linear-gradient(to left, transparent var(--row-covered), black calc(var(--row-covered) + 1.5rem));
+                pointer-events: none;
             }
         }
     }
