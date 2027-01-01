@@ -37,6 +37,8 @@ Base: `v0.6.0`.
 | A Quote button sets the writer's chosen lines off with a bar | feature | #1385, PR #1386 open | on `roby` |
 | Indented text is the writer's own, not the message being answered | bug | #1383, PR #1384 open | on `roby` |
 | Pasted white text and default sizes take the composer's own | bug | not proposed yet, waits for the live test; branch `fix/pasted-white-text` | on `roby` |
+| Labels and files under a hovered row let the click through | backport, one line of #1294 | v0.6.1 | drops at v0.6.1 |
+| A click on a row's date opens the row | bug | not proposed yet, waits for the live test; branch `fix/row-click-dead-zones` | on `roby` |
 
 The two backported migrations are upstream's own files, unchanged. Going back to an image without them
 means running their `down` first (newest first) or restoring the backup taken before the deploy.
