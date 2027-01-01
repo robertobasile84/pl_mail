@@ -33,10 +33,10 @@ Base: `v0.6.0`.
 | Forget the copy a move left behind when the mail turns up elsewhere | bug | #1366, PR #1367 open | on `roby` |
 | Count what another client changed before it moved the mail | bug | not proposed yet, builds on #1367; branch `fix/moved-copy-flags` | on `roby` |
 | Keep a message's pictures off the reader's session | bug | #1370, PR #1371 merged | drops at v0.6.1 |
-| Sender discs off leaves a square checkbox, like the toolbar's | feature | #1368, PR #1373 open; at v0.6.1 use branch `feat/1368-square-checkbox`, rebuilt on upstream's Dense rows, not this commit | on `roby` |
-| A Quote button sets the writer's chosen lines off with a bar | feature | not proposed yet | on `roby` |
-| Indented text is the writer's own, not the message being answered | bug | not proposed yet | on `roby` |
-| Pasted white text and default sizes take the composer's own | bug | not proposed yet | on `roby` |
+| Sender discs off leaves a square checkbox, like the toolbar's | feature | #1368, PR #1373 merged, rebuilt on upstream's Dense rows | drops at v0.6.1 |
+| A Quote button sets the writer's chosen lines off with a bar | feature | #1385, PR #1386 open | on `roby` |
+| Indented text is the writer's own, not the message being answered | bug | #1383, PR #1384 open | on `roby` |
+| Pasted white text and default sizes take the composer's own | bug | not proposed yet, waits for the live test; branch `fix/pasted-white-text` | on `roby` |
 
 The two backported migrations are upstream's own files, unchanged. Going back to an image without them
 means running their `down` first (newest first) or restoring the backup taken before the deploy.
