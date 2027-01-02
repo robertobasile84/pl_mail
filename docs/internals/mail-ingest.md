@@ -85,7 +85,10 @@ The two are separate now. A sync arranges for new mail to be seen and stops; the
   everything above the first; history is everything below the second, and
   `ImapMailboxImporter` walks that down fifty messages at a call. A page is found by asking
   the server which UIDs exist below the floor and taking out the ones already stored, so a
-  message that is here is never fetched twice.
+  message that is here is never fetched twice. A folder that cannot be planned, because the
+  server refuses the `EXAMINE` or sends no `UIDNEXT`, is asked for five times and then planned
+  from `lastSeenUid`: the importer brings in what is missing below that mark, and on a folder
+  nobody has read yet, whose mark is 0, the ordinary sync reads it from the bottom up.
 - **The same import recovers mail below the mark.** A folder's sweep has every UID the server
   lists, and `ImapMailRecovery` notes those below `lastSeenUid` that are not stored. One missing
   from two sweeps opens the import again for exactly those UIDs. Mail purged here, mail flagged
@@ -680,9 +683,12 @@ behind the mail without an error. Run `app:mail:recount` after any of them; a re
 changes nothing is the answer that the counts were right.
 
 **Unread follows `Message::$seenAt`, not the IMAP `\Seen` flag.** There is a test named for
-it. Incoming IMAP flag sync over the IDLE stream is not implemented — flags travel outward
-only — so marking a message read in another client does not reflect back, and reading the
-provider flag as truth would make the two disagree in the more confusing direction.
+it. IMAP keeps flags per copy, and two copies of one email can disagree, so a server's flag is
+read as a **change** and never as the truth: `MessageLocation::$serverFlags` is what a copy said
+last, and only a copy that now says something else sets the email. The folder listing, the IDLE
+line and the arrival of a moved copy are the three places one is read. The last is the easy one
+to miss. Another client that marks mail read and then moves it leaves no copy that changed: the
+old one is gone and the new one arrives with the flag set. `ImapCopies` compares those two.
 
 **Recording a JMAP change before the flush that mints the id publishes id 0.** This is why
 `PostIngestPipeline` announces threads in a second pass rather than inside its loop, and why

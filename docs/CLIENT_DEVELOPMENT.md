@@ -291,6 +291,40 @@ every account answers with the same list.
   the inbox's accounts to Other; Other and the user's last own inbox are `forbidden`. Refusals carry
   the web's message as the `description`, in the user's language.
 
+### Label groups (`urn:plmail:params:jmap:labelgroups`)
+
+Every mailbox owns its labels (#1347), so two accounts with an "Invoices" label are two labels and
+two Mailboxes. The web lists them as one row in LABELS, and this is that row, so an app draws the
+same list. Advertised on every account; every account answers with the same rows.
+
+- **`LabelGroup/get`** (`accountId` required) lists the rows depth first, in the web's order. A
+  LabelGroup is `{ id, name, path, parentId, sortOrder, color, myColor, isHidden, mailboxes }`.
+  `id` is the path with case and Unicode form folded; `mailboxes` is a list of
+  `{ accountId, mailboxId }`, the Mailboxes the row is made of. Opening the row lists the mail in
+  any of them (`Email/query` with an `operator: "OR"` of `inMailbox` filters). `color` is the user's own colour for the row, else the first Mailbox's
+  label's. Leave out rows with `isHidden`.
+- The rows are always merged. `labelsApart` and `labelsByAccount` in
+  [List view](#list-view-urnplmailparamsjmaplistview) say how the web draws them: apart lists
+  each Mailbox of a row on its own, with its account's name; by account lists them under each account.
+- **`LabelGroup/changes`**: the rows are derived, so the state is a hash of the list. The same state
+  answers no changes; any other is `cannotCalculateChanges`: fetch the rows again. Ask after a
+  Mailbox change, which is what moves them.
+- **`LabelGroup/set`** (`accountId` required, any account) updates `myColor` (a label colour, or
+  `null` for the labels' own) and `isHidden`: the user's own look for the row, as the row's pencil
+  on the web sets it. Rows are not created or destroyed; make, rename and delete the Mailboxes.
+- **`LabelGroup/apply`** is Label as and Move to a row, as the web does them: `{accountId, groupId,
+  emailIds, action}`, `action` being `add`, `remove` or `move`, one call per account. Each email is
+  filed under its account's label with the row's path, which the server makes where the account
+  owns its labels, so the app never picks the Mailbox. `move` takes off the label of
+  `fromMailboxId` (the list it is moved from), or the inbox when that is left out. On a plain IMAP
+  or Outlook account with no label of the path, moving means a new folder on the mail server that
+  other mail apps see too: without `makeFolder` nothing is done and the answer says
+  `folderNeeded: true`. Ask the person, then call again with `makeFolder: true` to make it, or
+  `false`, which leaves that account's mail where it is. The answer is `{accountId, groupId, action,
+  applied, notApplied, folderNeeded}`; `applied` lists the emails acted on, `notApplied` a SetError
+  per email id not found. An account that cannot have the label is `forbidden`, a folder the server
+  refused `serverFail` with its words.
+
 ### Pins (`urn:plmail:params:jmap:pins`)
 
 A pinned conversation or email is drawn at the top of every mailbox list it is in (#654, #615). A
@@ -325,16 +359,16 @@ pin belongs to plMail: no mail server stores it. It is kept where it was made, o
 
 Whether the user reads mail as conversations or as single emails (#615), switched on the web from
 any list's sort menu or Settings, and whether labels are listed under each account (#690). At the
-top of the Session only: `{ "conversationView": true, "labelsByAccount": false }`.
+top of the Session only: `{ "conversationView": true, "labelsByAccount": false, "labelsApart": false }`.
 
 - `true`: list with `Email/query` and `collapseThreads: true`, one row per conversation.
 - `false`: list with `collapseThreads: false`, one row per email, and act on that email alone.
   The mailbox filters already match each email by its own mailboxes, so your own replies are in
   Sent and not in the Inbox. Unread counts are counted in emails.
 
-**`labelsByAccount`** (#698). `false`: one list of labels, each label's Mailboxes on every account
-collapsed into one row by `Mailbox.labelId`; a rename through `Mailbox/set` renames the label on
-every account. `true`: each account lists its own labels, nested, beside its folders, and the
+**`labelsByAccount`** (#698). `false`: one list of labels, drawn from
+[Label groups](#label-groups-urnplmailparamsjmaplabelgroups) — one row per name across the
+mailboxes, or with **`labelsApart`** each mailbox's label on its own row with the account's name. `true`: each account lists its own labels, nested, beside its folders, and the
 merged list keeps only labels on no account. A label is shared when the same `labelId` is on more
 than one account; mark it. Rename one from under an account for that account alone:
 
@@ -543,7 +577,7 @@ so a change in your app shows on the web and the other way round.
   `archiveMarksRead` (the server marks mail read when you archive it and unread again when you put it
   back; send no `$seen` with either), `conversationView`,
   `newestFirst`, `swipeLeft`, `swipeRight`, `deleteNowButtons`, `searchSort`, `accountInboxTabs`,
-  `labelsByAccount`, `foldersInLabels`, `pinDurationDays` (`null` until unpinned), `pinKeepOnMove`,
+  `labelsByAccount`, `labelsApart`, `foldersInLabels`, `pinDurationDays` (`null` until unpinned), `pinKeepOnMove`,
   `pinReminderAt`, `notificationContent`, `protectSubject`, `autocryptHeader`, `attachPublicKey`,
   `signPlainMail`, `blockPartialEncryption`,
   `lookUpKeyServers`, `publishLibravatar`, and the sorting card: `inboxTabs` (draw tabs at all),
@@ -564,7 +598,12 @@ so a change in your app shows on the web and the other way round.
   and offer Undo for two seconds less, as the web does; with `0` offer no Undo. And
   `sendAndArchiveByDefault` ([#1012](https://github.com/karatektus/pl_mail/issues/1012)): whether the
   Send button of a reply also archives the conversation, once the mail has gone; keep the other
-  choice beside it.
+  choice beside it. And `startMailbox` ([#1403](https://github.com/karatektus/pl_mail/issues/1403)):
+  where plMail opens. `inbox` (also what nothing chosen reads as), `all` (All Mail), `starred`,
+  `inbox:<id>` (a unified inbox, by its `UnifiedInbox` id) or `label:<path>` (a label row, by its
+  `LabelGroup` path). Open there when your app starts; if that inbox or label row is no longer in
+  your lists, open the Inbox and leave the value alone, as the web does. A malformed value is
+  `invalidProperties`; a place that has gone since is not, because it may come back.
 - **`Preferences/set`** `update: { "singleton": { ... } }` with any of them. A patch is checked whole:
   a value out of range is `invalidProperties`, naming the property, and nothing in that patch is
   written. Values are refused, never clamped. `updated` reports what the server changed (a trimmed
@@ -620,9 +659,15 @@ server; an app sends what the person built and shows the server's answer.
 
 - **`MailRule/get`** (no `accountId`) returns the filters in the order they are tried: `name`,
   `accountId` (`null` for every account; a shared mailbox's own filter names the mailbox),
-  `ofMailbox`, `conditions`, `actions`, `isEnabled`, `stopProcessing`, `sortOrder`, and read-only
+  `ofMailbox`, `runsOn`, `conditions`, `actions`, `isEnabled`, `stopProcessing`, `sortOrder`, and read-only
   `runState` (`idle`, `queued`, `running`, `completed`, `failed`) and `runProcessed`. Beside `list`,
   `mailboxes` names the accounts whose own filters the person edits.
+- `runsOn`, on a person's filter, lists the accounts it runs on: each runs a copy of it, naming its
+  own label with the same path, and the copies are not listed as filters of their own. It is `null`
+  on a mailbox's own filter. Set it on `MailRule/set` to tick and untick mailboxes, each one of
+  `mailboxes`; a new filter without it runs on every mailbox of the person's own. Every change to
+  the filter reaches its copies; updating a copy of someone else's filter on its own stops it
+  following. `MailRule/run` on a filter queues its copies.
 - `conditions` is the same tree `Email/query` takes as its filter, `{}` for every message, limited
   to the vocabulary the Session's capability lists. `hasLabel` and `notLabel` name a label id, as
   `Mailbox.labelId` gives it.
@@ -956,7 +1001,7 @@ paths**, and always re-read `apiUrl` etc. from here:
           "maxMailboxDepth": null,
           "maxSizeMailboxName": 255,
           "maxSizeAttachmentsPerEmail": 50000000,
-          "emailQuerySortOptions": ["receivedAt", "from", "to", "subject", "size"],
+          "emailQuerySortOptions": ["receivedAt", "sentAt", "from", "to", "subject", "size", "pinned", "relevance"],
           "mayCreateTopLevelMailbox": true
         },
         "urn:ietf:params:jmap:submission": {
@@ -1118,6 +1163,7 @@ Everything registered in [`src/Jmap/Method/`](../src/Jmap/Method/):
 | `Thread/set` | plMail extension. `snoozedUntil`, `isNew`, `inboxTab`, and the instruction `moveTo` — see [Moving](#moving-threadset-moveto) and §4. |
 | `InboxTab/get` / `InboxTab/changes` / `InboxTab/set` | `urn:plmail:params:jmap:inboxtabs`. The user's tabs, the same on every account. See [Inbox tabs](#inbox-tabs-urnplmailparamsjmapinboxtabs). |
 | `UnifiedInbox/get` / `UnifiedInbox/changes` / `UnifiedInbox/set` | `urn:plmail:params:jmap:unifiedinboxes`. The user's unified inboxes and their accounts, the same on every account. See [Unified inboxes](#unified-inboxes-urnplmailparamsjmapunifiedinboxes). |
+| `LabelGroup/get` / `LabelGroup/changes` / `LabelGroup/set` / `LabelGroup/apply` | `urn:plmail:params:jmap:labelgroups`. The rows of the merged label list and the Mailboxes of each; the user's own colour and hiding; Label as and Move to a row. See [Label groups](#label-groups-urnplmailparamsjmaplabelgroups). |
 | `SearchSnippet/get` | |
 | `Calendar/get` / `Calendar/changes` | `urn:ietf:params:jmap:calendars`, in the draft's shape. Each calendar is in its owner's account: a mail account, a connection (`c<id>`) or `local`. |
 | `CalendarEvent/get` / `CalendarEvent/query` / `CalendarEvent/set` / `CalendarEvent/changes` | An id is the series, not an occurrence; `/query` requires a date window, and `expandRecurrences: true` makes it answer per occurrence. |
@@ -1136,6 +1182,8 @@ Everything registered in [`src/Jmap/Method/`](../src/Jmap/Method/):
 | `NotificationSettings/get` / `NotificationSettings/set` | `urn:plmail:params:jmap:notifications`. See [Notification settings](#notification-settings-urnplmailparamsjmapnotifications). |
 | `TrustedImageSender/get` / `TrustedImageSender/set` | `urn:plmail:params:jmap:remoteimages`. See [Remote images](#remote-images-urnplmailparamsjmapremoteimages). |
 | `Email/react` / `Email/unreact` | `urn:plmail:params:jmap:reactions`. See [Reactions](#reactions-urnplmailparamsjmapreactions). |
+| `Email/purge` | `urn:plmail:params:jmap:disposal`. Deletes mail in Trash or Spam for good. See [Deleting for good](#deleting-for-good-urnplmailparamsjmapdisposal). |
+| `AttachmentPreview/get` | `urn:plmail:params:jmap:attachmentpreview`. The web's document viewer for an app. See [Attachment previews](#attachment-previews-urnplmailparamsjmapattachmentpreview). |
 | `Integration/get` / `Integration/upload` / `Integration/browse` / `Integration/fetch` | `urn:plmail:params:jmap:integrations`. See [Saving attachments to integrations](#saving-attachments-to-integrations-urnplmailparamsjmapintegrations). |
 | `Blob/copy` | RFC 8620 §6.3 ([#940](https://github.com/karatektus/pl_mail/issues/940)): copies uploads, attachments (`p-`) and messages (`m-`) between two of the user's accounts, each copy an upload of the target account, as `POST /jmap/upload` would make it. Use it when a draft's From moves to another account, so its attachments go along without passing through the client. A blob that is not the source account's is `blobNotFound`. |
 
@@ -1297,7 +1345,13 @@ returns too many emails and the client cannot tell.
 rather than Mailbox (binding) ids. These exist for mail rules, which have no reason to know about
 the JMAP id space. They are not part of the client-facing filter vocabulary — use `inMailbox`.
 
-**Sort:** `receivedAt`, `from`, `to`, `subject`, `size`. **Limit:** capped at 500 (`null` or larger
+**Sort:** `receivedAt`, `sentAt`, `from`, `to`, `subject`, `size`, `pinned`, and the plMail
+extension `relevance` ([#1402](https://github.com/karatektus/pl_mail/issues/1402)): how well the
+mail matches the `text` conditions of the filter, a match in the subject counting more than one in
+the sender and that more than one in the body. Mail that matches equally well comes newest first.
+Without a `text` condition every message ranks the same, so `relevance` is then the date order;
+a `text` inside `NOT` does not rank. Use it for the search order the web calls Most relevant
+(`searchSort: "relevance"` in Preferences), descending. **Limit:** capped at 500 (`null` or larger
 becomes 500). `collapseThreads` is supported.
 
 The full-text config string (`'english'`) must match how the column was generated — a mismatch
@@ -1347,6 +1401,28 @@ Creates drafts, updates keywords and `mailboxIds`, and "destroys".
 **Semantic reminder:** "archived" in plMail's domain model means *carries no Inbox label*. To archive,
 remove the Inbox mailbox id. The Archive label itself is IMAP location bookkeeping for plain-IMAP
 accounts, and is hidden by default.
+
+### Deleting for good: `urn:plmail:params:jmap:disposal`
+
+`Email/set` `destroy` moves mail to Trash, because a client that knows only RFC 8621 is right to
+expect a destroy it can still undo. Deleting for good, here and at the mail provider, has a method
+of its own, which a client has to ask for on purpose
+([#1401](https://github.com/karatektus/pl_mail/issues/1401)):
+
+```json
+["Email/purge", { "accountId": "7", "ids": ["456", "457"] }, "p"]
+→ { "accountId": "7", "purged": ["456"],
+    "notPurged": { "457": { "type": "notDiscarded", "description": "…" } }, "newState": "…" }
+```
+
+- **Only with the person's switch on.** The capability's top-level value is
+  `{ "deleteNow": true|false }`, the web's Settings → Inbox → Disposal (`deleteNowButtons` in
+  Preferences). With it off, draw no Delete forever button; the call is refused with `forbidden`.
+- **Only mail already thrown away.** An Email that is not in Trash or Spam is `notDiscarded` and
+  stays where it is; an unknown id is `notFound`. Emptying the bin is `Email/query` on Trash, then
+  this, up to 500 ids a call (`requestTooLarge` above that).
+- It cannot be undone, so ask first, as the web does. The purged Emails, and any Thread left empty,
+  come back through `Email/changes` and `Thread/changes` as destroyed.
 
 ### Moving: Thread/set `moveTo`
 
@@ -1643,6 +1719,7 @@ for each mailbox. Nothing here changes the mailbox for anyone else:
 | `hidden` | Put away: out of the list, counts, search and the unified inboxes, and push leaves it out. Refused while `alwaysVisible` (an administrator's choice, server-set). |
 | `sortOrder` | Its position among the shared mailboxes, from 0. Setting it moves the mailbox there. |
 | `unifiedInboxId` | The user's unified inbox that also lists its mail, or `null`. Not allowed while hidden. |
+| `showLabels` | Whether its labels join the user's label groups while it is in an inbox (#1347). `true` by default. |
 | `sendMode` | `none`, `draft`, `on_behalf` or `as`. Server-set. |
 | `senderName` | The name the user sends under from it (members who may send), or `null` for the mailbox's. |
 | `signature` | Their signature for it as HTML (members who may write), or `null` for the mailbox's. Sanitised. |
@@ -2104,6 +2181,39 @@ matters more here than in the web UI because a JMAP client may hand the URL stra
 Don't build a viewer that assumes inline rendering of arbitrary types.
 
 The `{name}` segment is used only for the download filename and is never trusted for lookup.
+
+### Attachment previews: `urn:plmail:params:jmap:attachmentpreview`
+
+The web opens Word, OpenDocument, RTF, spreadsheet, CSV, text and slide attachments in a viewer,
+and lists what is in an archive. The readers live on the server, in one copy; your app does not
+parse these files ([#1404](https://github.com/karatektus/pl_mail/issues/1404)). Ask what an
+attachment can be shown as:
+
+```json
+["AttachmentPreview/get", { "accountId": "7", "blobIds": ["p-123", "p-124", "p-125"] }, "a"]
+→ { "accountId": "7", "notFound": [], "list": [
+    { "blobId": "p-123", "kind": "page", "format": "xlsx",
+      "url": "https://mail.example.com/app-preview/…", "expires": "2027-01-02T10:30:00Z" },
+    { "blobId": "p-124", "kind": "archive", "format": "zip", "archive": { … } },
+    { "blobId": "p-125", "kind": "none", "format": null, "reason": "unsupported" } ] }
+```
+
+- **`page`**: open `url` in a WebView. It is the web viewer's page without the web around it: no
+  title bar, no download button (draw your own), no session and no cookie. Add any of
+  `theme=light|dark` (left out, the person's own theme), `lang=<locale>` (left out, theirs) and
+  `textSize=<percent>` (50–200) as query parameters. The URL is good until `expires`, for
+  everything the page loads (its pictures, its sheet tabs), and stops working earlier if the person
+  loses access to the mailbox. The top-level capability value says how long that is
+  (`{ "grantLifetime": 1800 }`, seconds); ask again each time the viewer opens rather than keeping
+  URLs. A document that will not read opens a page that says so, as on the web.
+- **`archive`**: the listing as data, for your own list: `files`, `size` (both a lower bound when
+  `complete` is false), `truncated` (entries were left off), `encrypted`, and `entries`, each with
+  `path`, `name`, `depth`, `isFolder`, `size`, `modified` (UTCDate or `null`) and `encrypted`, in
+  the order to draw them, folders before what is in them. Nothing inside an archive can be opened.
+- **`none`**, with `reason`: `unsupported` (no reader for it: a PDF, a picture or video, a legacy
+  `.doc`; show what you can show yourself), `encrypted` (the part is still ciphertext), `tooLarge`
+  or `unreadable`. Offer download and open-with instead.
+- Up to 50 blob ids a call. An id that is not one of this account's attachments is in `notFound`.
 
 ### Staying current: push
 

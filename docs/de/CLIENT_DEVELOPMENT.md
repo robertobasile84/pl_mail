@@ -1,4 +1,4 @@
-<!-- translated-from: CLIENT_DEVELOPMENT.md sha1:97597351802edd7de41d8ae2cfc85485c1f8da3e -->
+<!-- translated-from: CLIENT_DEVELOPMENT.md sha1:e2c9d71569c7066cfe141392f3f87229105adfbc -->
 # Einen Client für plMail bauen
 
 Alles, was eine Entwicklerin (oder ein Agent) braucht, um einen *neuen* plMail-Client zu schreiben
@@ -325,6 +325,44 @@ Posteingang tragen kann), und an jedem Konto; jedes Konto antwortet mit derselbe
   Other; Other und der letzte eigene Posteingang sind `forbidden`. Ablehnungen tragen die Meldung des
   Webs als `description`, in der Sprache der Nutzerin.
 
+### Label-Gruppen (`urn:plmail:params:jmap:labelgroups`)
+
+Jedes Postfach besitzt seine Labels (#1347), zwei Konten mit einem Label „Rechnungen“ haben also zwei
+Labels und zwei Mailboxen. Das Web listet sie in LABELS als eine Zeile, und das hier ist diese Zeile,
+damit eine App dieselbe Liste zeichnet. An jedem Konto angeboten; jedes Konto antwortet mit denselben
+Zeilen.
+
+- **`LabelGroup/get`** (`accountId` Pflicht) listet die Zeilen in der Tiefe zuerst, in der Reihenfolge
+  des Webs. Eine LabelGroup ist `{ id, name, path, parentId, sortOrder, color, myColor, isHidden,
+  mailboxes }`. `id` ist der Pfad ohne Unterschied in Groß- und Kleinschreibung und Unicode-Form;
+  `mailboxes` ist eine Liste von `{ accountId, mailboxId }`, den Mailboxen der Zeile. Die Zeile listet
+  die Mail in jeder davon (`Email/query` mit einem `operator: "OR"` aus `inMailbox`-Filtern).
+  `color` ist die eigene Farbe der Person für die Zeile, sonst die des Labels der ersten Mailbox.
+  Lass Zeilen mit `isHidden` weg.
+- Die Zeilen sind immer zusammengeführt. `labelsApart` und `labelsByAccount` unter
+  [Listenansicht](#listenansicht-urnplmailparamsjmaplistview) sagen, wie das Web sie zeichnet:
+  getrennt steht jede Mailbox einer Zeile für sich, mit dem Namen ihres Kontos; nach Konto stehen sie
+  unter jedem Konto.
+- **`LabelGroup/changes`**: Die Zeilen sind abgeleitet, der Zustand ist also ein Hash der Liste.
+  Derselbe Zustand antwortet ohne Änderungen, jeder andere mit `cannotCalculateChanges`: hol die
+  Zeilen neu. Frag nach einer Mailbox-Änderung, denn die bewegt sie.
+- **`LabelGroup/set`** (`accountId` Pflicht, jedes Konto) ändert `myColor` (eine Labelfarbe oder
+  `null` für die der Labels) und `isHidden`: wie die Person die Zeile sieht, wie es der Stift der
+  Zeile im Web setzt. Zeilen werden weder angelegt noch gelöscht; leg die Mailboxen an, benenne sie
+  um oder lösche sie.
+- **`LabelGroup/apply`** ist „Label vergeben“ und „Verschieben nach“ auf eine Zeile, wie im Web:
+  `{accountId, groupId, emailIds, action}`, `action` ist `add`, `remove` oder `move`, ein Aufruf je
+  Konto. Jede Mail kommt unter das Label ihres Kontos mit dem Pfad der Zeile, das der Server anlegt,
+  wo das Konto seine Labels besitzt; die App wählt die Mailbox nie selbst. `move` nimmt das Label von
+  `fromMailboxId` ab (der Liste, aus der verschoben wird), ohne es den Posteingang. Auf einem reinen
+  IMAP- oder Outlook-Konto ohne Label mit dem Pfad heißt Verschieben ein neuer Ordner auf dem
+  Mailserver, den auch andere Mail-Apps sehen: Ohne `makeFolder` geschieht nichts, und die Antwort
+  sagt `folderNeeded: true`. Frag die Person und ruf dann erneut auf, mit `makeFolder: true`, um ihn
+  anzulegen, oder `false`, dann bleibt die Mail dieses Kontos, wo sie ist. Die Antwort ist
+  `{accountId, groupId, action, applied, notApplied, folderNeeded}`; `applied` nennt die bearbeiteten
+  Mails, `notApplied` einen SetError je nicht gefundener Mail-Id. Ein Konto, das das Label nicht haben
+  kann, ist `forbidden`, ein Ordner, den der Server abgelehnt hat, `serverFail` mit seinen Worten.
+
 ### Anheftungen (`urn:plmail:params:jmap:pins`)
 
 Eine angeheftete Konversation oder E-Mail steht oben in jeder Postfachliste, in der sie vorkommt
@@ -363,16 +401,17 @@ zeigt beide.
 
 Ob der Nutzer Mail als Konversationen oder als einzelne E-Mails liest (#615), im Web umgeschaltet über
 das Sortiermenü jeder Liste oder die Einstellungen, und ob Labels unter jedem Konto stehen (#690). Nur
-oben in der Session: `{ "conversationView": true, "labelsByAccount": false }`.
+oben in der Session: `{ "conversationView": true, "labelsByAccount": false, "labelsApart": false }`.
 
 - `true`: Liste mit `Email/query` und `collapseThreads: true`, eine Zeile pro Konversation.
 - `false`: Liste mit `collapseThreads: false`, eine Zeile pro E-Mail, und handle nur an dieser
   E-Mail. Die Postfachfilter prüfen jede E-Mail schon an ihren eigenen Postfächern, deine eigenen
   Antworten stehen also unter Gesendet und nicht im Posteingang. Ungelesenes wird in E-Mails gezählt.
 
-**`labelsByAccount`** (#698). `false`: eine Liste von Labels, die Postfächer eines Labels auf allen
-Konten über `Mailbox.labelId` zu einer Zeile zusammengefasst; eine Umbenennung über `Mailbox/set`
-benennt das Label auf allen Konten um. `true`: Jedes Konto listet seine eigenen Labels, verschachtelt,
+**`labelsByAccount`** (#698). `false`: eine Liste von Labels, gezeichnet aus den
+[Label-Gruppen](#label-gruppen-urnplmailparamsjmaplabelgroups) — eine Zeile je Name über die
+Postfächer, oder mit **`labelsApart`** das Label jedes Postfachs in einer eigenen Zeile mit dem Namen
+des Kontos. `true`: Jedes Konto listet seine eigenen Labels, verschachtelt,
 neben seinen Ordnern, und die gemeinsame Liste behält nur Labels, die auf keinem Konto sind. Ein Label
 ist geteilt, wenn dieselbe `labelId` auf mehr als einem Konto steht; markier es. Benenne eines unter
 einem Konto nur für dieses Konto um:
@@ -597,7 +636,7 @@ ist derselbe Wert, den das Web liest; eine Änderung in deiner App erscheint im 
   Vorgabe des Servers), `locale` (`null` für die Vorgabe des Servers), `markReadAfter` (Sekunden,
   `0` sofort, `null` nie), `archiveMarksRead` (der Server markiert Mail beim Archivieren als
   gelesen und wieder als ungelesen, wenn du sie zurücklegst; schicke bei beidem kein `$seen` mit), `conversationView`, `newestFirst`, `swipeLeft`, `swipeRight`,
-  `deleteNowButtons`, `searchSort`, `accountInboxTabs`, `labelsByAccount`, `foldersInLabels`,
+  `deleteNowButtons`, `searchSort`, `accountInboxTabs`, `labelsByAccount`, `labelsApart`, `foldersInLabels`,
   `pinDurationDays` (`null` bis zum Lösen), `pinKeepOnMove`, `pinReminderAt`,
   `notificationContent`, `protectSubject`, `autocryptHeader`, `attachPublicKey`, `signPlainMail`,
   `blockPartialEncryption`, `lookUpKeyServers`, `publishLibravatar`, und die Sortierkarte:
@@ -619,7 +658,14 @@ ist derselbe Wert, den das Web liest; eine Änderung in deiner App erscheint im 
   mit `HOLDFOR` auf diesen Wert (bei `0` ohne) und biete „Rückgängig“ zwei Sekunden kürzer an, wie
   das Web; bei `0` biete keins an. Und `sendAndArchiveByDefault`
   ([#1012](https://github.com/karatektus/pl_mail/issues/1012)): ob der Senden-Knopf einer Antwort auch
-  die Konversation archiviert, sobald die Mail raus ist; biete die andere Wahl daneben an.
+  die Konversation archiviert, sobald die Mail raus ist; biete die andere Wahl daneben an. Und
+  `startMailbox` ([#1403](https://github.com/karatektus/pl_mail/issues/1403)): wo plMail öffnet.
+  `inbox` (auch das, was ohne Wahl gelesen wird), `all` (Alle E-Mails), `starred`, `inbox:<id>`
+  (ein Sammelposteingang, nach seiner `UnifiedInbox`-Id) oder `label:<path>` (eine Label-Zeile, nach
+  ihrem `LabelGroup`-Pfad). Öffne dort, wenn deine App startet; steht dieser Posteingang oder diese
+  Label-Zeile nicht mehr in deinen Listen, öffne den Posteingang und lass den Wert stehen, wie das
+  Web. Ein falsch geschriebener Wert ist `invalidProperties`; ein Ort, den es inzwischen nicht mehr
+  gibt, nicht, denn er kann zurückkommen.
 - **`Preferences/set`** `update: { "singleton": { ... } }` mit beliebigen davon. Ein Patch wird
   als Ganzes geprüft: Ein Wert außerhalb des Bereichs ist `invalidProperties` mit dem Namen der
   Eigenschaft, und nichts aus diesem Patch wird geschrieben. Werte werden abgelehnt, nie
@@ -679,9 +725,15 @@ des Servers.
 
 - **`MailRule/get`** (ohne `accountId`) liefert die Filter in der Reihenfolge, in der sie geprüft
   werden: `name`, `accountId` (`null` für jedes Konto; der eigene Filter eines geteilten Postfachs
-  nennt das Postfach), `ofMailbox`, `conditions`, `actions`, `isEnabled`, `stopProcessing`,
+  nennt das Postfach), `ofMailbox`, `runsOn`, `conditions`, `actions`, `isEnabled`, `stopProcessing`,
   `sortOrder` und, nur lesbar, `runState` (`idle`, `queued`, `running`, `completed`, `failed`) und
   `runProcessed`. Neben `list` nennt `mailboxes` die Konten, deren eigene Filter man bearbeitet.
+- `runsOn` nennt bei einem Filter einer Person die Konten, auf denen er läuft: Auf jedem läuft eine
+  Kopie, die ihr eigenes Label mit demselben Pfad nennt, und die Kopien stehen nicht als eigene
+  Filter in der Liste. Beim eigenen Filter eines Postfachs ist es `null`. Über `MailRule/set`
+  werden damit Postfächer an- und abgehakt, jedes eines aus `mailboxes`; ein neuer Filter ohne es
+  läuft auf jedem eigenen Postfach der Person. Jede Änderung am Filter erreicht seine Kopien; wer eine
+  Kopie für sich ändert, löst sie vom Filter. `MailRule/run` auf einem Filter reiht seine Kopien ein.
 - `conditions` ist derselbe Baum, den `Email/query` als Filter nimmt, `{}` für jede Nachricht,
   beschränkt auf das Vokabular, das die Capability der Session nennt. `hasLabel` und `notLabel`
   nennen eine Label-Id, wie `Mailbox.labelId` sie liefert.
@@ -1049,7 +1101,7 @@ niemals fest**, und lies `apiUrl` und Konsorten immer wieder von hier:
           "maxMailboxDepth": null,
           "maxSizeMailboxName": 255,
           "maxSizeAttachmentsPerEmail": 50000000,
-          "emailQuerySortOptions": ["receivedAt", "from", "to", "subject", "size"],
+          "emailQuerySortOptions": ["receivedAt", "sentAt", "from", "to", "subject", "size", "pinned", "relevance"],
           "mayCreateTopLevelMailbox": true
         },
         "urn:ietf:params:jmap:submission": {
@@ -1223,6 +1275,7 @@ Alles, was in [`src/Jmap/Method/`](../src/Jmap/Method/) registriert ist:
 | `Thread/set` | plMail-Erweiterung. `snoozedUntil`, `isNew`, `inboxTab` und die Anweisung `moveTo` — siehe [Verschieben](#verschieben-threadset-moveto) und §4. |
 | `InboxTab/get` / `InboxTab/changes` / `InboxTab/set` | `urn:plmail:params:jmap:inboxtabs`. Die Tabs der Nutzerin, an jedem Konto dieselben. Siehe [Posteingangs-Tabs](#posteingangs-tabs-urnplmailparamsjmapinboxtabs). |
 | `UnifiedInbox/get` / `UnifiedInbox/changes` / `UnifiedInbox/set` | `urn:plmail:params:jmap:unifiedinboxes`. Die Sammel-Posteingänge der Nutzerin und ihre Konten, an jedem Konto dieselben. Siehe [Sammel-Posteingänge](#sammel-posteingänge-urnplmailparamsjmapunifiedinboxes). |
+| `LabelGroup/get` / `LabelGroup/changes` / `LabelGroup/set` / `LabelGroup/apply` | `urn:plmail:params:jmap:labelgroups`. Die Zeilen der zusammengeführten Labelliste und die Mailboxen jeder Zeile; eigene Farbe und Ausblenden; Label vergeben und Verschieben nach auf eine Zeile. Siehe [Label-Gruppen](#label-gruppen-urnplmailparamsjmaplabelgroups). |
 | `SearchSnippet/get` | |
 | `Calendar/get` / `Calendar/changes` | `urn:ietf:params:jmap:calendars`, in der Form des Entwurfs. Jeder Kalender liegt im Konto seines Eigentümers: einem Mail-Konto, einer Verbindung (`c<id>`) oder `local`. |
 | `CalendarEvent/get` / `CalendarEvent/query` / `CalendarEvent/set` / `CalendarEvent/changes` | Eine ID ist die Serie, nicht eine Termininstanz; `/query` verlangt einen Zeitraum, und `expandRecurrences: true` lässt sie je Termininstanz antworten. |
@@ -1241,6 +1294,8 @@ Alles, was in [`src/Jmap/Method/`](../src/Jmap/Method/) registriert ist:
 | `NotificationSettings/get` / `NotificationSettings/set` | `urn:plmail:params:jmap:notifications`. Siehe [Benachrichtigungs-Einstellungen](#benachrichtigungs-einstellungen-urnplmailparamsjmapnotifications). |
 | `TrustedImageSender/get` / `TrustedImageSender/set` | `urn:plmail:params:jmap:remoteimages`. Siehe [Externe Bilder](#externe-bilder-urnplmailparamsjmapremoteimages). |
 | `Email/react` / `Email/unreact` | `urn:plmail:params:jmap:reactions`. Siehe [Reaktionen](#reaktionen-urnplmailparamsjmapreactions). |
+| `Email/purge` | `urn:plmail:params:jmap:disposal`. Löscht Mail aus Papierkorb oder Spam endgültig. Siehe [Endgültig löschen](#endgültig-löschen-urnplmailparamsjmapdisposal). |
+| `AttachmentPreview/get` | `urn:plmail:params:jmap:attachmentpreview`. Der Dokumentbetrachter des Webs für eine App. Siehe [Anhangsvorschau](#anhangsvorschau-urnplmailparamsjmapattachmentpreview). |
 | `Integration/get` / `Integration/upload` / `Integration/browse` / `Integration/fetch` | `urn:plmail:params:jmap:integrations`. Siehe [Anhänge in Integrationen speichern](#anhänge-in-integrationen-speichern-urnplmailparamsjmapintegrations). |
 | `Blob/copy` | RFC 8620 §6.3 ([#940](https://github.com/karatektus/pl_mail/issues/940)): kopiert Uploads, Anhänge (`p-`) und Nachrichten (`m-`) zwischen zwei Konten des Benutzers; jede Kopie ist ein Upload des Zielkontos, wie ihn `POST /jmap/upload` anlegen würde. Nutze es, wenn das Absender-Konto eines Entwurfs wechselt, damit seine Anhänge mitgehen, ohne durch den Client zu laufen. Ein Blob, der nicht zum Quellkonto gehört, ist `blobNotFound`. |
 
@@ -1420,7 +1475,13 @@ Label-IDs** nehmen statt Mailbox-(Binding-)IDs. Die gibt es für Mail-Regeln, di
 haben, vom JMAP-ID-Raum zu wissen. Sie gehören nicht zum Filtervokabular für Clients — nimm
 `inMailbox`.
 
-**Sortierung:** `receivedAt`, `from`, `to`, `subject`, `size`. **Limit:** gedeckelt bei 500
+**Sortierung:** `receivedAt`, `sentAt`, `from`, `to`, `subject`, `size`, `pinned` und die
+plMail-Erweiterung `relevance` ([#1402](https://github.com/karatektus/pl_mail/issues/1402)): wie gut
+die Mail zu den `text`-Bedingungen des Filters passt, wobei ein Treffer im Betreff mehr zählt als
+einer beim Absender und der mehr als einer im Text. Gleich gut passende Mail kommt neueste zuerst.
+Ohne `text`-Bedingung ist jede Nachricht gleich gut, `relevance` ist dann die Datumsreihenfolge; ein
+`text` innerhalb von `NOT` zählt nicht. Nimm sie absteigend für die Suchreihenfolge, die das Web
+„Relevanteste“ nennt (`searchSort: "relevance"` in Preferences). **Limit:** gedeckelt bei 500
 (`null` oder größer wird 500). `collapseThreads` wird unterstützt.
 
 Die Volltext-Konfigurationszeichenkette (`'english'`) muss zu der passen, mit der die Spalte
@@ -1474,6 +1535,30 @@ Legt Entwürfe an, aktualisiert Keywords und `mailboxIds`, und „zerstört".
 Posteingangs-Label*. Zum Archivieren entfernst du die Mailbox-ID des Posteingangs. Das
 Archiv-Label selbst ist Buchführung über den IMAP-Ort für reine IMAP-Konten und standardmäßig
 verborgen.
+
+### Endgültig löschen: `urn:plmail:params:jmap:disposal`
+
+`Email/set` `destroy` verschiebt Mail in den Papierkorb, weil ein Client, der nur RFC 8621 kennt, zu
+Recht ein Löschen erwartet, das sich noch rückgängig machen lässt. Endgültiges Löschen, hier und beim
+Mailanbieter, hat eine eigene Methode, nach der ein Client mit Absicht fragen muss
+([#1401](https://github.com/karatektus/pl_mail/issues/1401)):
+
+```json
+["Email/purge", { "accountId": "7", "ids": ["456", "457"] }, "p"]
+→ { "accountId": "7", "purged": ["456"],
+    "notPurged": { "457": { "type": "notDiscarded", "description": "…" } }, "newState": "…" }
+```
+
+- **Nur mit eingeschaltetem Schalter.** Der Wert der Capability auf oberster Ebene ist
+  `{ "deleteNow": true|false }`, im Web Einstellungen → Posteingang → Entsorgen (`deleteNowButtons`
+  in Preferences). Ist er aus, zeichne keinen Knopf für endgültiges Löschen; der Aufruf wird mit
+  `forbidden` abgelehnt.
+- **Nur Mail, die schon weggeworfen ist.** Eine E-Mail, die nicht im Papierkorb oder im Spam liegt,
+  ist `notDiscarded` und bleibt, wo sie ist; eine unbekannte Id ist `notFound`. Den Papierkorb
+  leeren heißt `Email/query` auf den Papierkorb, dann dies, bis zu 500 Ids pro Aufruf
+  (`requestTooLarge` darüber).
+- Es lässt sich nicht rückgängig machen, also frag vorher, wie das Web. Die gelöschten E-Mails und
+  jeder leer gewordene Thread kommen über `Email/changes` und `Thread/changes` als gelöscht zurück.
 
 ### Verschieben: Thread/set `moveTo`
 
@@ -1798,6 +1883,7 @@ was die Person für jedes Postfach eingestellt hat. Nichts davon ändert das Pos
 | `hidden` | Weggeräumt: aus der Liste, den Zählern, der Suche und den gemeinsamen Posteingängen, und Push lässt es aus. Abgelehnt, solange `alwaysVisible` gilt (die Wahl einer Administratorin, vom Server gesetzt). |
 | `sortOrder` | Seine Position unter den geteilten Postfächern, ab 0. Setzen verschiebt das Postfach dorthin. |
 | `unifiedInboxId` | Der gemeinsame Posteingang der Person, der auch seine Mail listet, oder `null`. Nicht erlaubt, solange es versteckt ist. |
+| `showLabels` | Ob seine Labels zu den Label-Gruppen der Person kommen, solange es in einem Posteingang liegt (#1347). Standard `true`. |
 | `sendMode` | `none`, `draft`, `on_behalf` oder `as`. Vom Server gesetzt. |
 | `senderName` | Der Name, unter dem die Person daraus sendet (Mitglieder, die senden dürfen), oder `null` für den des Postfachs. |
 | `signature` | Ihre Signatur dafür als HTML (Mitglieder, die schreiben dürfen), oder `null` für die des Postfachs. Bereinigt. |
@@ -2294,6 +2380,42 @@ weiterreicht. Bau keinen Betrachter, der inline gerendertes Beliebiges vorausset
 
 Das Segment `{name}` dient nur dem Dateinamen beim Download und wird nie für das Nachschlagen
 geglaubt.
+
+### Anhangsvorschau: `urn:plmail:params:jmap:attachmentpreview`
+
+Das Web öffnet Word-, OpenDocument-, RTF-, Tabellen-, CSV-, Text- und Folien-Anhänge in einem
+Betrachter und listet, was in einem Archiv steckt. Die Leser liegen auf dem Server, in einer Kopie;
+deine App liest diese Dateien nicht selbst
+([#1404](https://github.com/karatektus/pl_mail/issues/1404)). Frag, als was ein Anhang gezeigt
+werden kann:
+
+```json
+["AttachmentPreview/get", { "accountId": "7", "blobIds": ["p-123", "p-124", "p-125"] }, "a"]
+→ { "accountId": "7", "notFound": [], "list": [
+    { "blobId": "p-123", "kind": "page", "format": "xlsx",
+      "url": "https://mail.example.com/app-preview/…", "expires": "2027-01-02T10:30:00Z" },
+    { "blobId": "p-124", "kind": "archive", "format": "zip", "archive": { … } },
+    { "blobId": "p-125", "kind": "none", "format": null, "reason": "unsupported" } ] }
+```
+
+- **`page`**: öffne `url` in einer WebView. Es ist die Seite des Web-Betrachters ohne das Web
+  drumherum: keine Titelleiste, kein Download-Knopf (zeichne deinen eigenen), keine Sitzung und kein
+  Cookie. Häng beliebige von `theme=light|dark` (weggelassen: das eigene Theme der Person),
+  `lang=<locale>` (weggelassen: ihre Sprache) und `textSize=<Prozent>` (50–200) als Query-Parameter
+  an. Die URL gilt bis `expires`, für alles, was die Seite lädt (ihre Bilder, ihre Tabellenblätter),
+  und hört früher auf, wenn die Person den Zugriff auf das Postfach verliert. Der Wert der
+  Capability auf oberster Ebene sagt, wie lange das ist (`{ "grantLifetime": 1800 }`, Sekunden);
+  frag jedes Mal neu, wenn der Betrachter aufgeht, statt URLs aufzuheben. Ein Dokument, das sich
+  nicht lesen lässt, öffnet eine Seite, die das sagt, wie im Web.
+- **`archive`**: die Liste als Daten, für deine eigene Liste: `files`, `size` (beide eine Untergrenze,
+  wenn `complete` false ist), `truncated` (Einträge wurden weggelassen), `encrypted` und `entries`,
+  jeder mit `path`, `name`, `depth`, `isFolder`, `size`, `modified` (UTCDate oder `null`) und
+  `encrypted`, in der Reihenfolge, in der sie zu zeichnen sind, Ordner vor ihrem Inhalt. Nichts in
+  einem Archiv lässt sich öffnen.
+- **`none`**, mit `reason`: `unsupported` (kein Leser dafür: ein PDF, ein Bild oder Video, ein altes
+  `.doc`; zeig, was du selbst zeigen kannst), `encrypted` (der Teil ist noch verschlüsselt),
+  `tooLarge` oder `unreadable`. Biete stattdessen Herunterladen und Öffnen mit an.
+- Bis zu 50 Blob-Ids pro Aufruf. Eine Id, die kein Anhang dieses Kontos ist, steht in `notFound`.
 
 ### Aktuell bleiben: Push
 

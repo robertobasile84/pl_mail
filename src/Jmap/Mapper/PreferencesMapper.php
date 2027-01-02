@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Jmap\Mapper;
 
+use App\Domain\DTO\Mail\StartMailbox;
 use App\Domain\Enum\AppLocale;
 use App\Domain\Enum\MessageList\AttachmentDisplay;
 use App\Domain\Enum\MessageList\DateDisplay;
@@ -54,7 +55,7 @@ final class PreferencesMapper
         'firstName', 'lastName', 'jobTitle', 'phone', 'timeZone', 'locale',
         'markReadAfter', 'archiveMarksRead', 'conversationView', 'newestFirst',
         'swipeLeft', 'swipeRight', 'deleteNowButtons', 'searchSort', 'accountInboxTabs',
-        'labelsByAccount', 'foldersInLabels',
+        'labelsByAccount', 'labelsApart', 'foldersInLabels',
         'pinDurationDays', 'pinKeepOnMove', 'pinReminderAt',
         'notificationContent',
         'protectSubject', 'autocryptHeader', 'attachPublicKey', 'signPlainMail', 'blockPartialEncryption',
@@ -64,7 +65,7 @@ final class PreferencesMapper
         'assistantFeatures', 'assistantAboutMe', 'assistantInstructions',
         'assistantReplyContext', 'assistantTranslateInto',
         'messageList', 'forwardQuoteFolded', 'sendFeedback', 'undoSendSeconds', 'replyAllByDefault',
-        'sendAndArchiveByDefault',
+        'sendAndArchiveByDefault', 'startMailbox',
     ];
 
     /**
@@ -92,6 +93,7 @@ final class PreferencesMapper
         'deleteNowButtons'       => 'deleteNowButtons',
         'accountInboxTabs'       => 'accountInboxTabs',
         'labelsByAccount'        => 'labelsByAccount',
+        'labelsApart'            => 'labelsApart',
         'foldersInLabels'        => 'foldersInLabels',
         'pinKeepOnMove'          => 'pinKeepOnMove',
         'notificationContent'    => 'notifyShowsContent',
@@ -124,6 +126,10 @@ final class PreferencesMapper
             'swipeLeft'       => $user->swipeLeftAction->value,
             'swipeRight'      => $user->swipeRightAction->value,
             'searchSort'      => $user->searchSortOrder->value,
+            // Where plMail opens (#1403), as StartMailbox writes it. The app
+            // checks the place against its own lists and opens the Inbox when
+            // it is gone, as StartMailboxResolver does for the web.
+            'startMailbox'    => $user->startMailbox->value(),
             'pinDurationDays' => $user->pinDurationDays,
             'pinReminderAt'   => $user->pinReminderAt,
             // The sorting card (#1124): tabs at all, what files mail into
@@ -247,6 +253,7 @@ final class PreferencesMapper
                 'swipeLeft'       => $user->swipeLeftAction = SwipeAction::from($value),
                 'swipeRight'      => $user->swipeRightAction = SwipeAction::from($value),
                 'searchSort'      => $user->searchSortOrder = SearchSortOrder::from($value),
+                'startMailbox'    => $user->startMailbox = StartMailbox::parse($value) ?? StartMailbox::inbox(),
                 'pinDurationDays' => $user->pinDurationDays = $value,
                 'pinReminderAt'   => $user->pinReminderAt = $value,
                 'inboxTabs'       => $user->categorySorting->tabs = $value,
@@ -289,6 +296,9 @@ final class PreferencesMapper
             'markReadAfter'         => null === $value || (is_int($value) && $value >= 0 && $value <= User::MARK_READ_MAX_SECONDS),
             'swipeLeft', 'swipeRight' => is_string($value) && null !== SwipeAction::tryFrom($value),
             'searchSort'            => is_string($value) && null !== SearchSortOrder::tryFrom($value),
+            // Only the spelling: a place that has gone since is opened as the
+            // Inbox, not refused — StartMailboxResolver.
+            'startMailbox'          => is_string($value) && null !== StartMailbox::parse($value),
             'pinDurationDays'       => null === $value || (is_int($value) && $value >= 1 && $value <= User::PIN_DURATION_MAX_DAYS),
             'pinReminderAt'         => is_int($value) && $value >= 0 && $value <= User::PIN_REMINDER_MAX,
             'inboxTabs', 'tabSortingOverridesProvider' => is_bool($value),

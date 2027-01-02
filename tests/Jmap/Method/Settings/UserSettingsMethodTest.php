@@ -58,7 +58,7 @@ final class UserSettingsMethodTest extends JmapTestCase
         $translator = self::getContainer()->get(TranslatorInterface::class);
         self::assertInstanceOf(\Symfony\Component\Translation\TranslatorBagInterface::class, $translator);
 
-        foreach (['en', 'de', 'fr', 'ja', 'ko', 'nl', 'pt_PT', 'ru', 'zh_CN', 'en_PI'] as $locale) {
+        foreach (['en', 'de', 'fr', 'ja', 'ko', 'nl', 'pt_PT', 'pt_BR', 'ru', 'zh_CN', 'en_PI'] as $locale) {
             $messages = $translator->getCatalogue($locale);
 
             foreach (self::getContainer()->get(SettingsCatalogue::class)->settings() as $setting) {
@@ -83,7 +83,7 @@ final class UserSettingsMethodTest extends JmapTestCase
      */
     public function testNoTextReachesTheAppsWithAnUnfilledPlaceholder(): void
     {
-        foreach (['en', 'de', 'fr', 'ja', 'ko', 'nl', 'pt_PT', 'ru', 'zh_CN', 'en_PI'] as $locale) {
+        foreach (['en', 'de', 'fr', 'ja', 'ko', 'nl', 'pt_PT', 'pt_BR', 'ru', 'zh_CN', 'en_PI'] as $locale) {
             $this->user->locale = $locale;
 
             foreach ($this->get()['list'] as $setting) {
@@ -179,7 +179,7 @@ final class UserSettingsMethodTest extends JmapTestCase
             'card-profile', 'card-handwriting', 'card-password', 'card-two-factor', 'card-app-passwords', 'card-app-setup',
             'card-encryption-status', 'card-encryption-keys', 'card-smime', 'card-contact-keys', 'card-decrypted-mail', 'card-wkd',
             'card-logo', 'card-custom-css', 'card-shortcuts', 'card-notifications', 'card-notification-rules', 'card-tab-icon', 'card-whats-new',
-            'card-accounts', 'card-shared-mailboxes', 'card-aliases', 'card-health', 'card-unified-inboxes', 'card-list-preview',
+            'card-accounts', 'card-shared-mailboxes', 'card-aliases', 'card-health', 'card-unified-inboxes', 'card-start-mailbox', 'card-list-preview',
             'card-inbox-tabs', 'card-labels', 'card-filters', 'card-search-scope', 'card-images', 'card-as-sent', 'card-read-receipts',
             'card-signature', 'card-templates', 'card-calendars', 'card-sharing', 'card-contacts', 'card-insights', 'card-integrations',
         ];

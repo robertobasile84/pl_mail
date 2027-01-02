@@ -33,6 +33,8 @@ use App\Jmap\Mapper\MailRuleMapper;
 use App\Jmap\Mapper\PreferencesMapper;
 use App\Jmap\Method\Contact\ContactAutocompleteMethod;
 use App\Jmap\Protocol\Capability;
+use App\Jmap\Query\EmailQueryRunner;
+use App\Service\Mail\Document\AppPreviewGrant;
 use App\Service\Settings\Catalogue\SettingType;
 use App\Service\System\AppVersion;
 use App\Service\Ai\AiPermissions;
@@ -141,6 +143,8 @@ final class SessionBuilder
                 // The user's unified inboxes, likewise — see
                 // Capability::UNIFIED_INBOXES.
                 Capability::UNIFIED_INBOXES => new \stdClass(),
+                // The merged label list's rows — Capability::LABEL_GROUPS.
+                Capability::LABEL_GROUPS => new \stdClass(),
                 // How this account is drawn: the colour of its dot and of
                 // the corner mark on its rows, which an app draws itself and
                 // so has to be told (pl_mail_android#132). See
@@ -218,6 +222,7 @@ final class SessionBuilder
             $primaryAccounts[Capability::CONTACTS] = $primaryId;
             $primaryAccounts[Capability::INBOX_TABS] = $primaryId;
             $primaryAccounts[Capability::UNIFIED_INBOXES] = $primaryId;
+            $primaryAccounts[Capability::LABEL_GROUPS] = $primaryId;
         }
 
         // The local account is where a new calendar, list or card goes when
@@ -288,6 +293,9 @@ final class SessionBuilder
                     // and a rename from under one is Mailbox/set with
                     // "plmail:renameScope": "account".
                     'labelsByAccount' => $user->labelsByAccount,
+                    // Each mailbox's labels kept apart in LABELS rather than
+                    // merged into LabelGroup rows (#1347).
+                    'labelsApart' => $user->labelsApart,
                 ],
                 // Whether every message's images load, and the methods for the
                 // senders whose images do (pl_mail_android#57).
@@ -299,6 +307,15 @@ final class SessionBuilder
                 // that wants to know before it asks.
                 Capability::REACTIONS => [
                     'sendReactions' => $user->sendReactions,
+                ],
+                // Whether this person deletes for good (#1401): Email/purge is
+                // refused while it is off, so an app draws no Delete now.
+                Capability::DISPOSAL => [
+                    'deleteNow' => $user->deleteNowButtons,
+                ],
+                // How long a preview page's grant lasts (#1404).
+                Capability::ATTACHMENT_PREVIEW => [
+                    'grantLifetime' => AppPreviewGrant::LIFETIME,
                 ],
                 // Saving an attachment to a connection, from the server
                 // (pl_mail_android#24): Integration/get and /upload. Attaching
@@ -380,7 +397,10 @@ final class SessionBuilder
             'maxMailboxDepth' => null,
             'maxSizeMailboxName' => 255,
             'maxSizeAttachmentsPerEmail' => $this->attachmentAllowance($account),
-            'emailQuerySortOptions' => ['receivedAt', 'from', 'to', 'subject', 'size'],
+            // Every comparator Email/query takes (EmailQueryRunner). `pinned`
+            // and `relevance` are plMail's (#654, #1402); `sentAt` was always
+            // accepted and only missing from this list.
+            'emailQuerySortOptions' => ['receivedAt', 'sentAt', 'from', 'to', 'subject', 'size', 'pinned', EmailQueryRunner::RELEVANCE],
             'mayCreateTopLevelMailbox' => true,
             // A plMail key in the standard object: Email/set stores an
             // `identityId` named on a draft. A client has to know before it

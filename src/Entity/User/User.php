@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity\User;
 
+use App\Domain\DTO\Mail\StartMailbox;
 use App\Domain\DTO\Push\NotifyScope;
 use App\Domain\DTO\User\Keymap;
 use App\Domain\Enum\Calendar\CalendarView;
@@ -890,6 +891,81 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
         }
     }
 
+    /**
+     * Whether LABELS keeps each mailbox's labels apart rather than merging the
+     * ones with the same path into one row (#1347). Only asked while labels
+     * are not listed by account: together, apart and by account are the three
+     * answers of one setting in Settings, kept in two switches because by
+     * account has been one since #690 and the apps read it.
+     */
+    public const string SETTING_LABELS_APART = 'sidebar.labels_apart';
+
+    /** Virtual, out of the settings bag — see SETTING_LABELS_APART. */
+    public bool $labelsApart {
+        get => true === $this->getSetting(self::SETTING_LABELS_APART, false);
+        set(bool $on) {
+            $this->setSetting(self::SETTING_LABELS_APART, $on ? true : null);
+        }
+    }
+
+    /**
+     * The reader's own look for rows of the merged label list (#1347), by the
+     * row's LabelPathKey: a colour of their own, and whether they hid it.
+     *
+     * The label belongs to its mailbox, and its colour and whether it is shown
+     * are the mailbox's, for everybody who reads it. What one reader makes of
+     * the row in their own sidebar is theirs, so it is kept with them, by
+     * path, and survives a mailbox joining or leaving the row. In the settings
+     * bag rather than a table of its own: the sidebar reads it on every page,
+     * and the user row is loaded anyway.
+     */
+    public const string SETTING_LABEL_ROWS = 'sidebar.label_rows';
+
+    /** @return array{color: ?string, hidden: bool} */
+    public function labelRow(string $key): array
+    {
+        $rows = $this->getSetting(self::SETTING_LABEL_ROWS, []);
+        $row  = is_array($rows) && is_array($rows[$key] ?? null) ? $rows[$key] : [];
+
+        return [
+            'color'  => is_string($row['color'] ?? null) ? $row['color'] : null,
+            'hidden' => true === ($row['hidden'] ?? false),
+        ];
+    }
+
+    /** Stores a row's look; the defaults are stored as nothing, so the bag keeps only what differs. */
+    public function setLabelRow(string $key, ?string $color, bool $hidden): void
+    {
+        $rows = $this->getSetting(self::SETTING_LABEL_ROWS, []);
+        $rows = is_array($rows) ? $rows : [];
+
+        unset($rows[$key]);
+
+        if (null !== $color || true === $hidden) {
+            $rows[$key] = array_filter(['color' => $color, 'hidden' => $hidden ?: null], static fn (mixed $value): bool => null !== $value);
+        }
+
+        ksort($rows);
+
+        $this->setSetting(self::SETTING_LABEL_ROWS, [] === $rows ? null : $rows);
+    }
+
+    /**
+     * The keys of the rows the reader hid, for Settings to offer back.
+     *
+     * @return list<string>
+     */
+    public function hiddenLabelRows(): array
+    {
+        $rows = $this->getSetting(self::SETTING_LABEL_ROWS, []);
+
+        if (false === is_array($rows)) {
+            return [];
+        }
+
+        return array_values(array_map('strval', array_keys(array_filter($rows, static fn (mixed $row): bool => is_array($row) && true === ($row['hidden'] ?? false)))));
+    }
+
     /** The collapse keys for the whole-section disclosures. */
     public const string SIDEBAR_SECTION_LABELS = 'section:labels';
     public const string SIDEBAR_SECTION_ACCOUNTS = 'section:accounts';
@@ -1688,6 +1764,14 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
     public const string SETTING_DISPOSAL_DELETE_NOW = 'disposal.delete_now';
 
     /**
+     * The place plMail opens on (#1403), as StartMailbox writes it: `all`,
+     * `starred`, `inbox:12`, `label:Clients/Acme`. Absent for the Inbox, so
+     * the bag carries nothing for anybody who never chose. Settings → Inbox →
+     * Inboxes on the web, `startMailbox` in Preferences for the apps.
+     */
+    public const string SETTING_START_MAILBOX = 'mail.start_mailbox';
+
+    /**
      * Pinned conversations (#654), three keys in the bag: no column and no
      * migration for a choice about how this person's lists behave.
      *
@@ -1780,6 +1864,22 @@ class User extends UserEntityModel implements UserInterface, PasswordAuthenticat
         get => true === $this->getSetting(self::SETTING_DISPOSAL_DELETE_NOW, false);
         set(bool $on) {
             $this->setSetting(self::SETTING_DISPOSAL_DELETE_NOW, $on ? true : null);
+        }
+    }
+
+    /**
+     * Virtual, out of the settings bag — see SETTING_START_MAILBOX. A stored
+     * value that no longer parses reads as the Inbox rather than failing a
+     * sign-in, and the Inbox is stored as nothing.
+     */
+    public StartMailbox $startMailbox {
+        get {
+            $stored = $this->getSetting(self::SETTING_START_MAILBOX);
+
+            return StartMailbox::parse(true === is_string($stored) ? $stored : null) ?? StartMailbox::inbox();
+        }
+        set(StartMailbox $place) {
+            $this->setSetting(self::SETTING_START_MAILBOX, true === $place->isInbox() ? null : $place->value());
         }
     }
 

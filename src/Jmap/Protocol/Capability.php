@@ -193,6 +193,15 @@ final class Capability
     public const string UNIFIED_INBOXES = 'urn:plmail:params:jmap:unifiedinboxes';
 
     /**
+     * Vendor extension: the merged label list (#1347). Every mailbox owns its
+     * labels, so two mailboxes with an "Invoices" are two Mailboxes; the web
+     * shows them as one row, and LabelGroup/get sends that row, with the
+     * Mailboxes it is made of. LabelGroup/changes, and LabelGroup/set for the
+     * reader's own colour and hiding. On every account, as UNIFIED_INBOXES.
+     */
+    public const string LABEL_GROUPS = 'urn:plmail:params:jmap:labelgroups';
+
+    /**
      * Vendor extension: pins (#654, #615). The $pinned keyword on an email
      * that is pinned on its own or is the newest received email of a pinned
      * conversation, so a conversation is pinned when any of its emails
@@ -288,6 +297,30 @@ final class Capability
     public const string REACTIONS = 'urn:plmail:params:jmap:reactions';
 
     /**
+     * Vendor extension: deleting mail for good (#1401). Email/purge, which
+     * removes Emails already in Trash or Spam here and at the provider, and at
+     * the top level `deleteNow`: the user's switch (Settings → Inbox →
+     * Disposal), without which Email/purge is refused.
+     *
+     * Vendor because RFC 8621 has no such thing: its destroy is what plMail
+     * answers with a move to Trash, and a client is right to treat that as
+     * undoable. A purge a client could reach by accident would not be.
+     */
+    public const string DISPOSAL = 'urn:plmail:params:jmap:disposal';
+
+    /**
+     * Attachment previews for the apps (#1404): AttachmentPreview/get, which
+     * answers a document with a short-lived page to show in a WebView and an
+     * archive with its listing as data. The readers are the web viewer's, on
+     * the server, in one copy, so an app never parses a Word file itself.
+     *
+     * Vendor because JMAP has no viewer of its own. The top-level value says
+     * how long a page's grant lasts (`grantLifetime`, seconds), so an app
+     * knows when to ask for a new one rather than finding out from a 404.
+     */
+    public const string ATTACHMENT_PREVIEW = 'urn:plmail:params:jmap:attachmentpreview';
+
+    /**
      * Capabilities a client is currently allowed to declare in "using".
      * Grow this list as new object types come online.
      *
@@ -322,6 +355,7 @@ final class Capability
         self::RULES,
         self::USER_SETTINGS,
         self::UNIFIED_INBOXES,
+        self::LABEL_GROUPS,
         self::PINS,
         self::LIST_VIEW,
         self::REMOTE_IMAGES,
@@ -331,5 +365,7 @@ final class Capability
         self::SHARED_MAILBOX,
         self::POLICIES,
         self::REACTIONS,
+        self::DISPOSAL,
+        self::ATTACHMENT_PREVIEW,
     ];
 }

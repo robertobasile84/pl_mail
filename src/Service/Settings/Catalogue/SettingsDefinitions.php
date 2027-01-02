@@ -157,6 +157,10 @@ final class SettingsDefinitions
 
             // ── Inbox ─────────────────────────────────────────────────
             self::link('unifiedInboxes', 'card-unified-inboxes', 'settings.unified_inboxes.heading', 'unifiedInboxes'),
+            // Where plMail opens (#1403): a place among the inboxes and the
+            // label rows, which are the app's own lists to pick from, so a
+            // screen of its own. The value is Preferences' `startMailbox`.
+            self::link('startMailbox', 'card-start-mailbox', 'settings.start_mailbox.heading', 'startMailbox'),
             // A live preview of a row at three widths: nothing to set.
             self::link('listPreview', 'card-list-preview', 'settings.message_list.preview.heading', null),
             self::choice('conversationView', 'card-conversation-view', 'settings.conversation_view.label', 'pref:conversationView', [
@@ -201,6 +205,7 @@ final class SettingsDefinitions
             self::link('inboxTabList', 'card-inbox-tabs', 'settings.categories.heading', 'inboxTabs'),
             self::bool('tabUnreadCount', 'card-tab-counts', 'settings.message_list.tab_counts.label', 'pref:messageList.tabUnreadCount', 'settings.message_list.tab_counts.hint'),
             self::bool('labelsByAccount', 'card-label-view', 'settings.labels.by_account.title', 'pref:labelsByAccount', 'settings.labels.by_account.hint'),
+            self::bool('labelsApart', 'card-label-view', 'settings.labels.listing.apart', 'pref:labelsApart', 'settings.labels.listing.apart_hint'),
             self::bool('foldersInLabels', 'card-label-view', 'settings.labels.folders_in_labels.title', 'pref:foldersInLabels', 'settings.labels.folders_in_labels.hint'),
             self::link('labelList', 'card-labels', 'settings.labels.heading', 'labels'),
             self::link('filters', 'card-filters', 'settings.filters.heading', 'filters'),
