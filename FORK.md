@@ -37,6 +37,7 @@ Base: `v0.6.0`.
 | A Quote button sets the writer's chosen lines off with a bar | feature | #1385, PR #1386 merged | drops at v0.6.1 |
 | Indented text is the writer's own, not the message being answered | bug | #1383, PR #1384 merged | drops at v0.6.1 |
 | Pasted white text and default sizes take the composer's own | bug | not proposed yet, waits for the live test; branch `fix/pasted-white-text` | on `roby` |
+| Pasted white text is judged by how it is painted | bug | goes with the one above | on `roby` |
 | Labels and files under a hovered row let the click through | backport, one line of #1294 | v0.6.1 | drops at v0.6.1 |
 | A click on a row's date opens the row | bug | #1392, PR #1395 merged | drops at v0.6.1 |
 | A draft being sent says so, and a window does not outlive it | bug | #1393, PR #1396 merged | drops at v0.6.1 |
