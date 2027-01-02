@@ -175,49 +175,55 @@ function effectiveStyle(element, fromSheet) {
 
 /**
  * The defaults that depend on what is around them: light text is a choice on a
- * highlight, and `medium` is one inside another size or on a heading.
+ * highlight it can be read on, and `medium` is one inside another size or on a
+ * heading.
  */
 function dropContextDefaults(styles) {
     const declaredAround = (element, property) => {
+        const values = [];
+
         for (let node = element; null !== node; node = node.parentElement) {
             const value = styles.get(node)?.get(property);
 
-            if (undefined !== value && false === isDefault(property, value)
-                && false === ('font-size' === property && 'medium' === value)) {
-                return true;
+            if (undefined !== value && false === isDefault(property, value)) {
+                values.unshift(value);
             }
         }
 
-        return false;
+        return values;
     };
 
-    const light = [...styles].filter(([element, style]) => isLightGrey(style.get('color'))
-        && false === declaredAround(element, 'background-color'));
+    const light = [...styles].filter(([element, style]) => style.has('color')
+        && isLightGrey([style.get('color')])
+        && isLightGrey(['white', ...declaredAround(element, 'background-color')]));
     const medium = [...styles].filter(([element, style]) => 'medium' === style.get('font-size')
         && false === /^H[1-6]$/.test(element.tagName)
-        && false === declaredAround(element, 'font-size'));
+        && declaredAround(element, 'font-size').every((value) => 'medium' === value));
 
     light.forEach(([, style]) => style.delete('color'));
     medium.forEach(([, style]) => style.delete('font-size'));
 }
 
-/** White, or a grey too light to read on white. A light yellow is a colour. */
-function isLightGrey(value) {
-    if (undefined === value) {
-        return false;
+/**
+ * White, or a grey too light to read on white, once the colours are painted
+ * over each other. A light yellow is a colour. Painted, not parsed: a colour
+ * can be written as oklch(), lab() and more.
+ */
+function isLightGrey(colors) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+
+    const context = canvas.getContext('2d');
+
+    for (const color of colors) {
+        context.fillStyle = '#000000';
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
     }
 
-    const context = document.createElement('canvas').getContext('2d');
-    context.fillStyle = '#000000';
-    context.fillStyle = value;
+    const channels = [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
 
-    // #rrggbb, or rgba() when it is translucent.
-    const written = context.fillStyle;
-    const channels = written.startsWith('#')
-        ? [1, 3, 5].map((at) => parseInt(written.slice(at, at + 2), 16))
-        : (written.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
-
-    return 3 === channels.length && Math.min(...channels) >= 190 && Math.max(...channels) - Math.min(...channels) <= 25;
+    return Math.min(...channels) >= 190 && Math.max(...channels) - Math.min(...channels) <= 25;
 }
 
 function rewrite(element, style, doc) {

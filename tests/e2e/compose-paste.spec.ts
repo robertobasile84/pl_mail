@@ -189,6 +189,27 @@ test.describe("pasting into the composer", () => {
         expect(await editor.getByText("small", { exact: true }).getAttribute("style")).toContain("medium");
     });
 
+    test("white is white however it is written, and a light background is no highlight", async ({ page }) => {
+        const editor = await openCompose(page);
+
+        await paste(
+            page,
+            '<p style="color: oklch(1 0 0)">oklch</p><p style="color: lab(98 0 0)">lab</p>'
+            + '<p style="color: color(srgb 0.95 0.95 0.95)">srgb</p>'
+            + '<p style="background-color: rgba(255, 255, 255, 0.08); color: #fff">tint</p>'
+            + '<p><span style="background-color: #f8f8f8; color: #eee">pale</span></p>'
+            + '<div style="background-color: #111"><p style="background-color: rgba(255, 255, 255, 0.08); color: #fff">card</p></div>'
+            + '<p style="color: oklch(0.63 0.26 29)">red</p>',
+        );
+
+        for (const text of ["oklch", "lab", "srgb", "tint", "pale"]) {
+            expect(await editor.getByText(text, { exact: true }).evaluate((node) => (node as HTMLElement).style.color), text).toBe("");
+        }
+
+        await expect(editor.getByText("card", { exact: true })).toHaveCSS("color", "rgb(255, 255, 255)");
+        expect(await editor.getByText("red", { exact: true }).getAttribute("style")).toContain("oklch");
+    });
+
     /** Word's empty paragraph is one blank line, not a gap on top of two gaps. */
     test("a Word blank line stays one blank line", async ({ page }) => {
         const editor = await openCompose(page);
